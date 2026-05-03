@@ -45,7 +45,7 @@ export const Nav = () => {
         </Link>
 
         {/* Desktop Menu */}
-        <ul className="hidden lg:flex items-center gap-1 bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl px-2 py-1.5 shadow-sm">
+        <ul className="hidden md:flex items-center gap-1 bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl px-2 py-1.5 shadow-sm">
           {pages.map((l) => (
             <li
               key={l.to}
@@ -83,7 +83,7 @@ export const Nav = () => {
         </ul>
 
         {/* Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3">
           <a
             href="https://imperialchessworld.chessplay.io/login"
             target="_blank"
@@ -104,7 +104,7 @@ export const Nav = () => {
         <button
           aria-label="Toggle menu"
           aria-expanded={open}
-          className="lg:hidden bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl p-3 text-black transition-transform active:scale-95 shadow-sm"
+          className="md:hidden bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl p-3 text-black transition-transform active:scale-95 shadow-sm"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? (
@@ -121,7 +121,7 @@ export const Nav = () => {
 
       {/* Mobile Menu Dropdown */}
       {open && (
-        <div className="lg:hidden fixed inset-x-4 top-[72px] sm:top-[88px] z-[60] animate-in fade-in slide-in-from-top-4 duration-500">
+        <div className="md:hidden fixed inset-x-4 top-[72px] sm:top-[88px] z-[60] animate-in fade-in slide-in-from-top-4 duration-500">
           <div className="bg-white/70 backdrop-blur-2xl border border-border/40 rounded-3xl shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] overflow-hidden">
             <div className="p-6 max-h-[80vh] overflow-y-auto custom-scrollbar">
               <nav className="flex-1">
