@@ -37,15 +37,15 @@ export const Nav = () => {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "pt-2" : "pt-4 sm:pt-6"
         }`}
     >
-      <nav className="mx-auto max-w-7xl px-4 sm:px-8 flex items-center justify-between gap-3 text-[13px]">
+      <nav className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 md:gap-3 text-[13px]">
         <Link to="/" className="flex items-center group transition-all duration-300 shrink-0">
-          <div className="bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl px-3 py-2 sm:px-5 sm:py-2.5 flex items-center gap-3 hover:shadow-xl transition-all">
-            <img src={logo} alt="Imperial Chess World" className="h-7 sm:h-9 md:h-10 w-auto object-contain" />
+          <div className="bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 lg:px-5 lg:py-2.5 flex items-center gap-3 hover:shadow-xl transition-all">
+            <img src={logo} alt="Imperial Chess World" className="h-7 sm:h-8 lg:h-10 w-auto object-contain" />
           </div>
         </Link>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex items-center gap-1 bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl px-2 py-1.5 shadow-sm">
+        <ul className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl px-1.5 py-1 lg:px-2 lg:py-1.5 shadow-sm">
           {pages.map((l) => (
             <li
               key={l.to}
@@ -56,7 +56,7 @@ export const Nav = () => {
               <NavLink
                 to={l.to}
                 className={({ isActive }) =>
-                  `px-5 py-2 rounded-2xl transition-all duration-300 font-bold uppercase tracking-widest text-[10px] ${isActive ? "bg-black text-white" : "text-muted-foreground hover:text-black hover:bg-surface"
+                  `px-3 py-1.5 lg:px-5 lg:py-2 rounded-2xl transition-all duration-300 font-bold uppercase tracking-wider lg:tracking-widest text-[9px] lg:text-[10px] whitespace-nowrap ${isActive ? "bg-black text-white" : "text-muted-foreground hover:text-black hover:bg-surface"
                   }`
                 }
               >
@@ -83,20 +83,20 @@ export const Nav = () => {
         </ul>
 
         {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-2 lg:gap-3">
           <a
             href="https://imperialchessworld.chessplay.io/login"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white/90 backdrop-blur-md border border-border/60 rounded-3xl px-6 py-3 text-black font-bold uppercase tracking-widest text-[10px] hover:bg-black hover:text-white transition-all duration-300 shadow-sm"
+            className="bg-white/90 backdrop-blur-md border border-border/60 rounded-3xl px-4 py-2 lg:px-6 lg:py-3 text-black font-bold uppercase tracking-wider lg:tracking-widest text-[9px] lg:text-[10px] hover:bg-black hover:text-white transition-all duration-300 shadow-sm whitespace-nowrap"
           >
             Classroom
           </a>
           <Link
             to="/free-trial"
-            className="bg-black text-white px-7 py-3 rounded-3xl font-bold uppercase tracking-widest text-[10px] shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:bg-brand-coral hover:shadow-brand-coral/20 hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-1.5"
+            className="bg-black text-white px-4 py-2 lg:px-7 lg:py-3 rounded-3xl font-bold uppercase tracking-wider lg:tracking-widest text-[9px] lg:text-[10px] shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:bg-brand-coral hover:shadow-brand-coral/20 hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-1 lg:gap-1.5 whitespace-nowrap"
           >
-            Free trial <span aria-hidden className="text-xs">↗</span>
+            Free trial <span aria-hidden className="text-[10px] lg:text-xs">↗</span>
           </Link>
         </div>
 
@@ -104,15 +104,15 @@ export const Nav = () => {
         <button
           aria-label="Toggle menu"
           aria-expanded={open}
-          className="md:hidden bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl p-3 text-black transition-transform active:scale-95 shadow-sm"
+          className="md:hidden bg-white/90 backdrop-blur-md border border-border/60 rounded-2xl p-2.5 sm:p-3 text-black transition-transform active:scale-95 shadow-sm"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
               <path d="M18 6L6 18M6 6l12 12" />
             </svg>
           ) : (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
               <path d="M3 12h18M3 6h18M3 18h18" />
             </svg>
           )}
