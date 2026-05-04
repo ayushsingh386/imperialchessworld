@@ -50,7 +50,7 @@ export const Contact = () => {
           </h2>
         </Reveal>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="grid lg:grid-cols-2 gap-16 items-start mb-16">
           <Reveal>
             <div className="space-y-12">
               <div className="flex gap-6">
@@ -116,6 +116,21 @@ export const Contact = () => {
             </form>
           </Reveal>
         </div>
+
+        <Reveal delay={400}>
+          <div className="w-full h-[400px] rounded-3xl overflow-hidden border border-border grayscale hover:grayscale-0 transition-all duration-700">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3763.671383790539!2d72.82652937510444!3d19.383366181885547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7aec739fe309d%3A0x2bf2f41e2e86148a!2sImperial%20Chess%20World!5e0!3m2!1sen!2sin!4v1714815000000!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Imperial Chess World Location"
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
