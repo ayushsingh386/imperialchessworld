@@ -3,10 +3,11 @@ import { client } from "@/lib/sanity";
 import { Reveal } from "./Reveal";
 
 const staticReviews = [
-  { q: "I am very happy with the coaching provided. The trainers have strong knowledge and explain concepts in a clear, structured way. Improvement in son’s strategic thinking is visible.", who: "Neethi Raghubanshi", role: "Parent" },
-  { q: "We have a good experience. The classes are well-structured. My daughter’s coach is highly skilled and very supportive. We have seen improvement in overall gameplay.", who: "Shehnaz Kasim", role: "Parent" },
-  { q: "The online chess coaching program is highly effective and well organized. The sessions are interactive and tailored to the learner's level.", who: "Rupinder Kaur", role: "Parent" },
-  { q: "We noticed a positive change in concentration, patience, and problem-solving skills in just two months. The coaches are highly supportive and dedicated.", who: "Archana Baxi", role: "Parent" },
+  { q: "Aniket is a wonderful coach and absolutely brilliant with younger kids. His skills, knowledge and patience with kids is beyond what I can put in words. Aniket's teaching skills are inspirational.", who: "Prasad Kattimani", role: "Parent" },
+  { q: "My daughter is learning from Aniket Sir for quite a long time and we are very satisfied with her performance. Sir guides his students well. He is polite and friendly.", who: "Swati Agrawal", role: "Parent" },
+  { q: "The chess class is really good and very helpful. The teacher explained the game in an easy way. Learned new strategies, improved moves, and now it feels more confident while playing.", who: "Saurav Paul", role: "Student" },
+  { q: "Very professional and engaging classes. The trainer makes even difficult Concepts easy to understand. My daughter looks forward to every session and has started participating confidently.", who: "Komal Mehta", role: "Parent" },
+  { q: "My teacher is Ms. Shamika. She is a very good teacher and she helps me by giving hints. She gives me puzzles and we play games together. ICW organizes many tournaments.", who: "Rykah Agarwal", role: "Student" },
 ];
 
 export const Testimonials = () => {

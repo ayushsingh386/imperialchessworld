@@ -8,8 +8,8 @@ import objManager from "@/assets/objective-manager.png";
 
 const OBJECTIVES = [
   {
-    title: "Certified by GM Viswanathan Anand",
-    description: "Earn Level completion certificate Signed & inspired by the 5-time World Chess Champion.",
+    title: "Certified by Brainova Learning",
+    description: "Earn level completion certificates from our government-recognized parent organization, Brainova Learning Pvt Ltd.",
     image: objCertified,
   },
   {

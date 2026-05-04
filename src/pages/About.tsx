@@ -12,21 +12,21 @@ import { client, urlFor } from "@/lib/sanity";
 
 const staticTeam = [
   {
-    name: "Abhijit Hatkar",
-    role: "Founder and CEO",
-    bio: "Visionary Chess Educator with 18+ years of experience. Peak FIDE rating 2053. FIDE Instructor & Arbiter. Dedicated to empowering learners with strategic thinking and problem-solving skills.",
+    name: "Aniket Uttam Garud",
+    role: "Founder and Coach",
+    bio: "State Arbiter and Chess in School certified educator. U25 state champion (2018) with a passion for nurturing strategic thinking in young minds since 2016.",
     avatar: ceoAvatar,
   },
   {
-    name: "Vinaykumar Tiwari",
-    role: "Head of Operations",
-    bio: "13+ years driving growth across education and finance. Global strategy and operations leader, building future-ready systems for accessible, high-quality education.",
+    name: "Purti Tendulkar",
+    role: "Lead Coach",
+    bio: "5+ years of experience and State Arbiter. Formerly associated with top international schools in Pune, specializing in foundational chess excellence.",
     avatar: opsAvatar,
   },
   {
-    name: "Trupti Sharma",
-    role: "Global Head – Growth & Marketing",
-    bio: "Sales & strategy leader with 15+ years experience. Instrumental in international expansion and driving global success through innovative marketing and strategic planning.",
+    name: "Saumil Vijay Shinde",
+    role: "Senior Coach",
+    bio: "FIDE ID: 25632256. State Arbiter and representative for India in South Asian 2016. Dedicated to high-performance competitive training.",
     avatar: marketingAvatar,
   },
 ];
