@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
 import { Reveal } from "./Reveal";
 import { Link } from "react-router-dom";
+import { client } from "@/lib/sanity";
 
-const achievements = [
-  // ... (keeping existing 4 for the home page preview)
+const staticAchievements = [
   {
     name: "Kiet Nguyen",
     location: "Australia",
@@ -30,6 +31,23 @@ const achievements = [
 ];
 
 export const Achievements = () => {
+  const [achievements, setAchievements] = useState<any[]>(staticAchievements);
+
+  useEffect(() => {
+    const fetchAchievements = async () => {
+      try {
+        const query = '*[_type == "achievement"]';
+        const data = await client.fetch(query);
+        if (data && data.length > 0) {
+          setAchievements(data);
+        }
+      } catch (error) {
+        console.error("Sanity fetch error (Achievements):", error);
+      }
+    };
+    fetchAchievements();
+  }, []);
+
   return (
     <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
       {/* Background Decorative Elements */}

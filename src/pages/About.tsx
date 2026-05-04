@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { PageLayout } from "@/components/site/PageLayout";
 import { Reveal } from "@/components/site/Reveal";
 import ceoAvatar from "@/assets/leadership-ceo.png";
@@ -7,8 +8,9 @@ import { Objectives } from "@/components/site/Objectives";
 import storyImage from "@/assets/story-heritage.png";
 import { Marquee } from "@/components/site/Marquee";
 import { COUNTRIES } from "@/data/countries";
+import { client, urlFor } from "@/lib/sanity";
 
-const team = [
+const staticTeam = [
   {
     name: "Abhijit Hatkar",
     role: "Founder and CEO",
@@ -29,7 +31,31 @@ const team = [
   },
 ];
 
-const About = () => (
+const About = () => {
+  const [team, setTeam] = useState<any[]>(staticTeam);
+
+  useEffect(() => {
+    const fetchTeam = async () => {
+      try {
+        const query = '*[_type == "teamMember"]';
+        const data = await client.fetch(query);
+        if (data && data.length > 0) {
+          const formatted = data.map((m: any) => ({
+            name: m.name,
+            role: m.role,
+            bio: m.bio,
+            avatar: m.avatar ? urlFor(m.avatar).url() : "https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?q=80&w=800&auto=format&fit=crop",
+          }));
+          setTeam(formatted);
+        }
+      } catch (error) {
+        console.error("Sanity fetch error (About Team):", error);
+      }
+    };
+    fetchTeam();
+  }, []);
+
+  return (
   <PageLayout
     eyebrow="About Us"
     title={<>Chess, taught with <span className="text-brand-gradient">care</span>.</>}
@@ -98,6 +124,7 @@ const About = () => (
         </Reveal>
       </section>
     </PageLayout>
-);
+  );
+};
 
 export default About;

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { PageLayout } from "@/components/site/PageLayout";
 import { Reveal } from "@/components/site/Reveal";
 import grandmaster from "@/assets/grandmaster.jpg";
@@ -9,8 +10,9 @@ import king from "@/assets/piece-king.jpg";
 import knight from "@/assets/piece-knight.jpg";
 import queen from "@/assets/piece-queen.jpg";
 import pawn from "@/assets/piece-pawn.jpg";
+import { client, urlFor } from "@/lib/sanity";
 
-const images = [
+const staticImages = [
   { src: grandmaster, alt: "Grandmaster studying a position", span: "md:col-span-2 md:row-span-2" },
   { src: coach1, alt: "Coach giving a lesson" },
   { src: king, alt: "King piece close up" },
@@ -22,7 +24,30 @@ const images = [
   { src: pawn, alt: "Pawn close up" },
 ];
 
-const Gallery = () => (
+const Gallery = () => {
+  const [images, setImages] = useState<any[]>(staticImages);
+
+  useEffect(() => {
+    const fetchImages = async () => {
+      try {
+        const query = '*[_type == "galleryImage"]';
+        const data = await client.fetch(query);
+        if (data && data.length > 0) {
+          const formatted = data.map((img: any) => ({
+            src: img.image ? urlFor(img.image).url() : "https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?q=80&w=800&auto=format&fit=crop",
+            alt: img.alt || "Gallery Image",
+            span: img.span,
+          }));
+          setImages(formatted);
+        }
+      } catch (error) {
+        console.error("Sanity fetch error (Gallery):", error);
+      }
+    };
+    fetchImages();
+  }, []);
+
+  return (
   <PageLayout
     eyebrow="Gallery"
     title={<>Moments from the <span className="text-brand-gradient">academy</span>.</>}
@@ -49,6 +74,7 @@ const Gallery = () => (
       </div>
     </section>
   </PageLayout>
-);
+  );
+};
 
 export default Gallery;

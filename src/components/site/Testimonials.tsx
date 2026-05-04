@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { client } from "@/lib/sanity";
 import { Reveal } from "./Reveal";
 
-const reviews = [
+const staticReviews = [
   { q: "I am very happy with the coaching provided. The trainers have strong knowledge and explain concepts in a clear, structured way. Improvement in son’s strategic thinking is visible.", who: "Neethi Raghubanshi", role: "Parent" },
   { q: "We have a good experience. The classes are well-structured. My daughter’s coach is highly skilled and very supportive. We have seen improvement in overall gameplay.", who: "Shehnaz Kasim", role: "Parent" },
   { q: "The online chess coaching program is highly effective and well organized. The sessions are interactive and tailored to the learner's level.", who: "Rupinder Kaur", role: "Parent" },
@@ -9,11 +10,37 @@ const reviews = [
 ];
 
 export const Testimonials = () => {
+  const [reviews, setReviews] = useState<any[]>(staticReviews);
   const [i, setI] = useState(0);
+
   useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const query = '*[_type == "testimonial"]';
+        const data = await client.fetch(query);
+        if (data && data.length > 0) {
+          const formatted = data.map((t: any) => ({
+            q: t.quote,
+            who: t.who,
+            role: t.role,
+          }));
+          setReviews(formatted);
+        }
+      } catch (error) {
+        console.error("Sanity fetch error (Testimonials):", error);
+      }
+    };
+    fetchTestimonials();
+  }, []);
+
+  useEffect(() => {
+    if (reviews.length === 0) return;
     const id = setInterval(() => setI((v) => (v + 1) % reviews.length), 6000);
     return () => clearInterval(id);
-  }, []);
+  }, [reviews.length]);
+
+  if (reviews.length === 0) return null;
+
   const r = reviews[i];
   return (
     <section className="py-20 sm:py-32 bg-background overflow-hidden">

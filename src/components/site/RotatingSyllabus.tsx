@@ -1,8 +1,32 @@
+import { useEffect, useState } from "react";
 import { Reveal } from "./Reveal";
-import { COURSES } from "@/data/courses";
+import { COURSES as staticCourses } from "@/data/courses";
 import { Link } from "react-router-dom";
+import { client, urlFor } from "@/lib/sanity";
 
 export const RotatingSyllabus = () => {
+  const [courses, setCourses] = useState<any[]>(staticCourses);
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const query = '*[_type == "course"]';
+        const data = await client.fetch(query);
+        if (data && data.length > 0) {
+          const formatted = data.map((c: any) => ({
+            slug: c.slug.current,
+            title: c.title,
+            avatar: c.avatar ? urlFor(c.avatar).url() : "https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?q=80&w=800&auto=format&fit=crop",
+          }));
+          setCourses(formatted);
+        }
+      } catch (error) {
+        console.error("Sanity fetch error (RotatingSyllabus):", error);
+      }
+    };
+    fetchCourses();
+  }, []);
+
   return (
     <section id="syllabus" className="py-24 bg-[#FAFAFA] border-t border-border/50">
       <div className="mx-auto max-w-7xl px-6">
@@ -16,7 +40,7 @@ export const RotatingSyllabus = () => {
         </div>
 
         <div className="flex gap-8 overflow-x-auto pb-12 snap-x scrollbar-hide">
-          {COURSES.map((p, i) => (
+          {courses.map((p, i) => (
             <Reveal key={p.slug} delay={i * 100} className="flex-none w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.33rem)] snap-start">
               <Link to={`/courses/${p.slug}`} className="group relative flex flex-col items-start p-8 rounded-[2rem] glass-3d aspect-[4/5] h-full">
                 <article className="h-full flex flex-col items-center text-center">

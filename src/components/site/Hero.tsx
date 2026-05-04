@@ -1,11 +1,46 @@
+import { useEffect, useRef, useState } from "react";
 import chess3d from "@/assets/hero-chess-3d.jpg";
 import { Reveal } from "./Reveal";
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { client, urlFor } from "@/lib/sanity";
+
+const staticHero = {
+  title: "Mastery,\nMove by Move.",
+  subtitle: "One-on-one chess training from grandmasters. From your first opening to your first title.",
+  primaryButtonText: "Book your free trial",
+  primaryButtonLink: "/free-trial",
+  secondaryButtonText: "Explore classes",
+  secondaryButtonLink: "/courses",
+  image: chess3d,
+};
 
 export const Hero = () => {
+  const [hero, setHero] = useState<any>(staticHero);
   const parallaxRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const fetchHero = async () => {
+      try {
+        const query = '*[_type == "hero"][0]';
+        const data = await client.fetch(query);
+        if (data) {
+          setHero({
+            title: data.title,
+            subtitle: data.subtitle,
+            primaryButtonText: data.primaryButtonText,
+            primaryButtonLink: data.primaryButtonLink,
+            secondaryButtonText: data.secondaryButtonText,
+            secondaryButtonLink: data.secondaryButtonLink,
+            image: data.image ? urlFor(data.image).url() : chess3d,
+          });
+        }
+      } catch (error) {
+        console.error("Sanity fetch error (Hero):", error);
+      }
+    };
+    fetchHero();
+  }, []);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,8 +99,8 @@ export const Hero = () => {
               className="absolute inset-0 will-change-transform transition-transform duration-[400ms] ease-out"
             >
               <img
-                src={chess3d}
-                alt="3D Chess"
+                src={hero.image}
+                alt="Hero Chess"
                 className="w-full h-full object-cover opacity-90 mix-blend-screen scale-[1.08]"
               />
             </div>
@@ -76,29 +111,28 @@ export const Hero = () => {
           <div className="absolute inset-0 flex flex-col">
             <div className="flex-1 flex items-center justify-center px-6 text-center">
               <div className="max-w-3xl animate-fade-in">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-4 py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/90 font-medium">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-4 py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/90 font-medium">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-coral animate-pulse" />
                   Now enrolling · Spring cohort
                 </span>
-                <h1 className="text-4xl sm:text-6xl md:text-7xl font-medium mt-5 text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.35)] leading-[1.1] tracking-tight uppercase">
-                  Mastery,<br />
-                  Move by Move.
+                <h1 className="text-4xl sm:text-6xl md:text-7xl font-medium mt-5 text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.35)] leading-[1.1] tracking-tight uppercase whitespace-pre-line">
+                  {hero.title}
                 </h1>
                 <p className="mt-6 text-sm sm:text-base text-white/85 font-normal max-w-xl mx-auto">
-                  One-on-one chess training from grandmasters. From your first opening to your first title.
+                  {hero.subtitle}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                   <Link
-                    to="/free-trial"
+                    to={hero.primaryButtonLink}
                     className="bg-cta-gradient text-white px-8 py-3.5 rounded-2xl text-[10px] font-medium uppercase tracking-[0.2em] shadow-lg hover:scale-[1.03] transition-all"
                   >
-                    Book your free trial
+                    {hero.primaryButtonText}
                   </Link>
                   <Link
-                    to="/courses"
+                    to={hero.secondaryButtonLink}
                     className="bg-white/10 backdrop-blur-md border border-white/30 text-white px-7 py-3.5 rounded-2xl text-[10px] font-medium uppercase tracking-[0.2em] hover:bg-white/20 transition-all"
                   >
-                    Explore classes
+                    {hero.secondaryButtonText}
                   </Link>
                 </div>
                 

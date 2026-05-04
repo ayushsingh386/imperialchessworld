@@ -10,8 +10,6 @@ import CourseDetail from "./pages/CourseDetail.tsx";
 import About from "./pages/About.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
 import FreeTrial from "./pages/FreeTrial.tsx";
-import Events from "./pages/Events.tsx";
-import Blogs from "./pages/Blogs.tsx";
 import Gallery from "./pages/Gallery.tsx";
 import Classroom from "./pages/Classroom.tsx";
 import Login from "./pages/Login.tsx";
@@ -37,8 +35,6 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/free-trial" element={<FreeTrial />} />
-          <Route path="/events" element={<Events />} />
-          <Route path="/blogs" element={<Blogs />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/classroom" element={<Classroom />} />
           <Route path="/login" element={<Login />} />
