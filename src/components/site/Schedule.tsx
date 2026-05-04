@@ -43,7 +43,7 @@ export const Schedule = () => {
 
   return (
     <section id="schedule" className="py-24 sm:py-32 bg-background relative overflow-hidden">
-      <div className="mx-auto max-w-6xl px-6 relative z-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 relative z-10">
         <Reveal className="text-center mb-12">
           <div className="flex items-center justify-center gap-3 mb-4">
             <span className="text-2xl">♞</span>
@@ -61,24 +61,24 @@ export const Schedule = () => {
         </Reveal>
 
         <Reveal delay={200}>
-          <div className="rounded-[2.5rem] border border-border bg-card p-8 sm:p-12 shadow-[0_40px_100px_-40px_hsl(var(--foreground)/0.15)] overflow-hidden">
+          <div className="rounded-[1.5rem] sm:rounded-[2.5rem] border border-border bg-card p-5 sm:p-12 shadow-[0_40px_100px_-40px_hsl(var(--foreground)/0.15)] overflow-hidden">
             {confirmed ? (
               <div className="text-center py-12">
-                <div className="mx-auto h-16 w-16 rounded-full bg-cta-gradient flex items-center justify-center text-white mb-8">
+                <div className="mx-auto h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-cta-gradient flex items-center justify-center text-white mb-8">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-medium text-foreground uppercase tracking-tight">Request Received!</h3>
-                <p className="mt-4 text-muted-foreground font-normal max-w-sm mx-auto">
+                <h3 className="text-xl sm:text-2xl font-medium text-foreground uppercase tracking-tight">Request Received!</h3>
+                <p className="mt-4 text-sm sm:text-base text-muted-foreground font-normal max-w-sm mx-auto">
                   We'll contact you via WhatsApp to finalize your free trial.
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+              <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-x-12 gap-y-6 sm:gap-y-8">
                 {/* Country */}
-                <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold text-foreground">
                     <span className="text-black">🌍</span> Country*
                   </label>
                   <input
@@ -86,13 +86,13 @@ export const Schedule = () => {
                     required
                     type="text"
                     placeholder="Select Country"
-                    className="w-full bg-background border border-border rounded-full px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </div>
 
                 {/* Timezone */}
-                <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold text-foreground">
                     <span className="text-brand-blue">🕒</span> Timezone*
                   </label>
                   <input
@@ -100,13 +100,13 @@ export const Schedule = () => {
                     required
                     type="text"
                     placeholder="Select Time Zone"
-                    className="w-full bg-background border border-border rounded-full px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </div>
 
                 {/* City */}
-                <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold text-foreground">
                     <span className="text-brand-blue">🏢</span> City*
                   </label>
                   <input
@@ -114,13 +114,13 @@ export const Schedule = () => {
                     required
                     type="text"
                     placeholder="Enter your city"
-                    className="w-full bg-background border border-border rounded-full px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </div>
 
                 {/* Kid's Name */}
-                <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold text-foreground">
                     <span className="text-brand-blue">👤</span> Kid's Full Name*
                   </label>
                   <input
@@ -128,13 +128,13 @@ export const Schedule = () => {
                     required
                     type="text"
                     placeholder="Enter kid's full name"
-                    className="w-full bg-background border border-border rounded-full px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </div>
 
                 {/* Age */}
-                <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold text-foreground">
                     <span className="text-brand-blue">👶</span> Age*
                   </label>
                   <input
@@ -142,32 +142,32 @@ export const Schedule = () => {
                     required
                     type="text"
                     placeholder="Enter kid's age"
-                    className="w-full bg-background border border-border rounded-full px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </div>
 
                 {/* WhatsApp */}
-                <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold text-foreground">
                     <span className="text-brand-blue">📞</span> WhatsApp Number*
                   </label>
                   <div className="flex gap-2">
-                    <div className="flex items-center gap-2 px-4 bg-surface border border-border rounded-full text-sm">
+                    <div className="flex items-center gap-2 px-3 sm:px-4 bg-surface border border-border rounded-full text-[12px] sm:text-sm whitespace-nowrap">
                       🇮🇳 +91
                     </div>
                     <input
                       name="whatsapp"
                       required
                       type="tel"
-                      placeholder="Enter WhatsApp number"
-                      className="flex-1 bg-background border border-border rounded-full px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                      placeholder="Enter Number"
+                      className="flex-1 bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                     />
                   </div>
                 </div>
 
                 {/* Email */}
-                <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold text-foreground">
                     <span className="text-brand-blue">✉️</span> Email*
                   </label>
                   <input
@@ -177,29 +177,29 @@ export const Schedule = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="w-full bg-background border border-border rounded-full px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </div>
 
                 {/* Language */}
-                <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold text-foreground">
                     <span className="text-brand-blue">🔤</span> Language Preference*
                   </label>
                   <input
                     name="language"
                     required
                     type="text"
-                    placeholder="Select language preference"
-                    className="w-full bg-background border border-border rounded-full px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    placeholder="Select language"
+                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </div>
 
-                <div className="md:col-span-2 pt-8 flex justify-center">
+                <div className="md:col-span-2 pt-4 sm:pt-8 flex justify-center">
                   <button
                     type="submit"
                     disabled={loading}
-                    className="bg-cta-gradient text-white px-12 py-4 rounded-full text-base font-bold shadow-[0_20px_40px_-10px_hsl(var(--brand-coral)/0.4)] hover:scale-[1.02] transition-all disabled:opacity-50 flex items-center gap-3"
+                    className="w-full sm:w-auto bg-cta-gradient text-white px-8 sm:px-12 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold shadow-[0_20px_40px_-10px_hsl(var(--brand-coral)/0.4)] hover:scale-[1.02] transition-all disabled:opacity-50 flex items-center justify-center gap-3"
                   >
                     {loading ? (
                       "Processing..."
