@@ -78,7 +78,7 @@ export const Testimonials = () => {
             <p className="text-xs text-muted-foreground mt-1">{r.role} · Verified Google Review</p>
             
             <a 
-              href="https://g.co/kgs/gsqscMB" 
+              href="https://www.google.com/maps/place/Imperial+Chess+World/@19.3833662,72.8291043,17z/data=!4m8!3m7!1s0x3be7aec739fe309d:0x2bf2f41e2e86148a!8m2!3d19.3833662!4d72.8291043!9m1!1b1!16s%2Fg%2F11gd20mwj9" 
               target="_blank" 
               rel="noopener noreferrer"
               className="mt-12 inline-flex items-center gap-2 text-sm font-semibold text-brand-coral hover:opacity-80 transition-opacity"
