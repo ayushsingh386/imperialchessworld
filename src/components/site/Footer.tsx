@@ -35,18 +35,18 @@ const footerCols = [
     links: [
       { label: "+91 95611 19663", to: "tel:+919561119663", external: true },
       { label: "WhatsApp Chat", to: "https://wa.me/919561119663", external: true },
-      { label: "icw@gmail.com", to: "mailto:icw@gmail.com", external: true },
+      { label: "imperialchessworld@gmail.com", to: "mailto:imperialchessworld@gmail.com", external: true },
     ] 
   },
 ];
 
-import { Instagram, Facebook, Twitter, Youtube } from "lucide-react";
+import { Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
 
 const socialLinks = [
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Youtube, href: "#", label: "Youtube" },
+  { icon: Instagram, href: "https://www.instagram.com/imperial_chess_world/", label: "Instagram" },
+  { icon: Facebook, href: "https://www.facebook.com/imperialchessworld", label: "Facebook" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/imperialchessworld/", label: "Linkedin" },
+  { icon: Youtube, href: "https://www.youtube.com/channel/UCKCFhqXPsHpQXWCOvQLG7Fg", label: "Youtube" },
 ];
 
 export const Footer = () => (

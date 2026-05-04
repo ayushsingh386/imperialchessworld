@@ -39,7 +39,7 @@ export default defineType({
         {
           type: 'object',
           fields: [
-            {name: 'platform', title: 'Platform', type: 'string', options: {list: ['Instagram', 'Facebook', 'Twitter', 'Youtube']}},
+            {name: 'platform', title: 'Platform', type: 'string', options: {list: ['Instagram', 'Facebook', 'Twitter', 'Youtube', 'Linkedin']}},
             {name: 'url', title: 'URL', type: 'url'},
           ]
         }

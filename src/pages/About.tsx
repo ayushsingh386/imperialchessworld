@@ -59,7 +59,7 @@ const About = () => {
   <PageLayout
     eyebrow="About Us"
     title={<>Chess, taught with <span className="text-brand-gradient">care</span>.</>}
-    description="Imperial Chess World is a global leader in online chess training, known for its innovative and personalised approach to teaching the royal game."
+    description="Imperial Chess World, a brand of Brainova Learning Private Limited, is a premier chess academy dedicated to nurturing strategic thinking in young minds since 2016."
   >
     <section className="py-12 sm:py-20 bg-background space-y-24">
         {/* Our Story Section */}
@@ -73,10 +73,10 @@ const About = () => {
                 </h2>
                 <div className="mt-8 space-y-6 text-base sm:text-lg text-muted-foreground font-normal leading-relaxed">
                   <p>
-                    Founded with a vision to make world-class chess education accessible to every aspiring player, Imperial Chess World began as a small collective of passionate coaches. Today, we stand as a global beacon for chess excellence.
+                    Established in 2016 under Brainova Learning Private Limited, Imperial Chess World (ICW) is a premier chess academy dedicated to nurturing strategic thinking in young minds through the royal game of chess.
                   </p>
                   <p>
-                    Over the last decade, we have mentored thousands of students across 20+ countries, helping them secure national titles, world records, and FIDE ratings. Our methodology combines the rigorous traditions of the royal game with modern, interactive technology.
+                    Since our inception, we have trained over 5,000 students across 5 countries and organized 100+ tournaments. Our mission is to guide students in mastering chess with quality lessons focused on deep understanding and enhanced imagination skills.
                   </p>
                 </div>
               </div>

@@ -62,7 +62,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground mb-1">Our Office</p>
-                  <p className="text-sm font-medium text-foreground">Pune, Maharashtra, India</p>
+                  <p className="text-sm font-medium text-foreground">B/107, Sai Sanman CHSL, Guru Nanak Nagar, Vasai West, Vasai-Virar, Maharashtra 401202</p>
                 </div>
               </div>
 
@@ -75,7 +75,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground mb-1">Email Us</p>
-                  <p className="text-sm font-medium text-foreground">support@imperialchessworld.com</p>
+                  <p className="text-sm font-medium text-foreground">imperialchessworld@gmail.com</p>
                 </div>
               </div>
             </div>
