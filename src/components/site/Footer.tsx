@@ -61,7 +61,7 @@ export const Footer = () => (
             World-class chess coaching, programs, tournaments and mentorship from grandmasters. Empowering the next generation of strategic thinkers.
           </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-12 flex-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 flex-1">
           {footerCols.map((c) => (
             <div key={c.title}>
               <p className="text-[11px] font-bold text-black uppercase tracking-widest">{c.title}</p>
@@ -73,14 +73,14 @@ export const Footer = () => (
                         href={l.to} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-sm text-muted-foreground hover:text-black transition-all duration-300 font-medium"
+                        className="text-sm text-muted-foreground hover:text-black transition-all duration-300 font-medium break-words"
                       >
                         {l.label}
                       </a>
                     ) : (
                       <Link 
                         to={l.to} 
-                        className="text-sm text-muted-foreground hover:text-black transition-all duration-300 font-medium"
+                        className="text-sm text-muted-foreground hover:text-black transition-all duration-300 font-medium break-words"
                       >
                         {l.label}
                       </Link>
