@@ -16,6 +16,11 @@ export const SmoothScroll = () => {
       wheelMultiplier: 1,
       touchMultiplier: 2,
       infinite: false,
+      // Prevent Lenis from intercepting scroll on horizontally-scrollable elements
+      prevent: (node: HTMLElement) => {
+        // Skip any element that can scroll horizontally
+        return node.scrollWidth > node.clientWidth + 1;
+      },
     });
 
     (window as any).lenis = lenis;
@@ -56,4 +61,3 @@ export const SmoothScroll = () => {
 
   return null;
 };
-
