@@ -33,13 +33,23 @@ export const Nav = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const handleLogoClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (location.pathname === "/") {
+      window.scrollTo(0, 0);
+      window.location.reload();
+    } else {
+      window.location.href = "/";
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "pt-1" : "pt-1 sm:pt-2"
         }`}
     >
       <nav className="mx-auto max-w-7xl px-3 sm:px-5 md:px-6 lg:px-8 flex items-center justify-between gap-1.5 md:gap-2 lg:gap-2.5 text-[13px]">
-        <Link to="/" className="flex items-center group transition-all duration-300 shrink-0">
+        <Link to="/" onClick={handleLogoClick} className="flex items-center group transition-all duration-300 shrink-0">
           <div className="flex items-center justify-center transition-all duration-300 bg-white border-[3px] border-white rounded-xl sm:rounded-2xl shadow-md px-3 py-1.5 sm:px-4 sm:py-2 group-hover:shadow-lg group-hover:scale-[1.02]">
             <img src={logo} alt="Imperial Chess World" className="h-8 sm:h-10 md:h-10 lg:h-12 w-auto object-contain mix-blend-multiply" />
           </div>

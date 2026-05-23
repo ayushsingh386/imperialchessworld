@@ -45,7 +45,8 @@ export const Hero = () => {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (reduce || isTouch) return;
 
     let mouseX = 0;
     let mouseY = 0;

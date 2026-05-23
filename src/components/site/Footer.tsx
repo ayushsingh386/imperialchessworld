@@ -55,7 +55,18 @@ export const Footer = () => (
     <div className="mx-auto max-w-6xl px-6 py-20">
       <div className="flex flex-col md:flex-row justify-between gap-16 mb-20">
         <div className="max-w-xs">
-          <Link to="/">
+          <Link 
+            to="/"
+            onClick={(e) => {
+              e.preventDefault();
+              if (window.location.pathname === "/") {
+                window.scrollTo(0, 0);
+                window.location.reload();
+              } else {
+                window.location.href = "/";
+              }
+            }}
+          >
             <img src={logo} alt="Imperial Chess World" className="h-20 w-auto object-contain mb-8" />
           </Link>
           <p className="text-sm text-muted-foreground leading-relaxed font-medium">
