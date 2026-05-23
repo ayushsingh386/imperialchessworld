@@ -39,6 +39,26 @@ export const RotatingSyllabus = () => {
           </Reveal>
         </div>
 
+        {/* Scroll hint */}
+        <div className="flex items-center justify-end gap-2 mb-4 pr-1">
+          <style>{`
+            @keyframes hint-slide {
+              0%, 100% { transform: translateX(0); opacity: 0.45; }
+              50% { transform: translateX(6px); opacity: 1; }
+            }
+          `}</style>
+          <span className="text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-widest select-none">
+            Scroll to explore
+          </span>
+          <svg
+            width="18" height="14" viewBox="0 0 18 14" fill="none"
+            className="text-muted-foreground/50"
+            style={{ animation: "hint-slide 1.4s ease-in-out infinite" }}
+          >
+            <path d="M1 7h14M11 2l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+
         <div className="flex gap-8 overflow-x-auto pb-12 snap-x scrollbar-hide">
           {courses.map((p, i) => (
             <Reveal key={p.slug} delay={i * 100} className="flex-none w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.33rem)] snap-start">
