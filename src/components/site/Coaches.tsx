@@ -110,7 +110,7 @@ export const Coaches = () => {
       wrapper: wrapperRef.current,
       content: contentRef.current,
       orientation: "horizontal",
-      gestureOrientation: "both",
+      gestureOrientation: "horizontal",
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 2,
