@@ -16,11 +16,6 @@ export const SmoothScroll = () => {
       wheelMultiplier: 1,
       touchMultiplier: 2,
       infinite: false,
-      // Prevent Lenis from intercepting scroll on horizontally-scrollable elements
-      prevent: (node: HTMLElement) => {
-        // Skip any element that can scroll horizontally
-        return node.scrollWidth > node.clientWidth + 1;
-      },
     });
 
     (window as any).lenis = lenis;
@@ -39,13 +34,10 @@ export const SmoothScroll = () => {
   }, []);
 
   useEffect(() => {
-    // Ignore the very first render on mount
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-
-    // Instantly scroll to top on subsequent route changes
     try {
       const lenisInstance = (window as any).lenis;
       if (lenisInstance) {
@@ -54,7 +46,7 @@ export const SmoothScroll = () => {
         window.scrollTo(0, 0);
       }
     } catch (error) {
-      console.warn("SmoothScroll scroll restoration warning:", error);
+      console.warn('SmoothScroll scroll restoration warning:', error);
       window.scrollTo(0, 0);
     }
   }, [pathname]);

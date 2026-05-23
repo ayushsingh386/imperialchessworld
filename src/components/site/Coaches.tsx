@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { client, urlFor } from "@/lib/sanity";
 import coachPradip from "@/assets/coach-pradip.png";
 import c2 from "@/assets/coach-2.jpg";
@@ -6,6 +6,7 @@ import c3 from "@/assets/coach-3.jpg";
 import coachRahul from "@/assets/coach-rahul.png";
 import gm from "@/assets/grandmaster.jpg";
 import { Reveal } from "./Reveal";
+import Lenis from "lenis";
 
 const staticCoaches = [
   {
@@ -17,8 +18,8 @@ const staticCoaches = [
     achievements: [
       "Awarded official FIDE National Instructor title in 2023",
       "Over 5+ years of strategic chess coaching experience",
-      "Active tournament player across the Indian national circuit"
-    ]
+      "Active tournament player across the Indian national circuit",
+    ],
   },
   {
     img: c2,
@@ -29,8 +30,8 @@ const staticCoaches = [
     achievements: [
       "Head Coach for Intermediate training programs at ICW",
       "Active competitive player on Chess.com with high rapid tier",
-      "Specialist in foundational tactical patterns and checkmates"
-    ]
+      "Specialist in foundational tactical patterns and checkmates",
+    ],
   },
   {
     img: c3,
@@ -41,8 +42,8 @@ const staticCoaches = [
     achievements: [
       "Peak Classical FIDE Rating of 2201 (Rapid 2003 / Blitz 2050)",
       "Active competitive champion with Jalna & ICW affiliations",
-      "Master analyst of positional structures & endgame calculation"
-    ]
+      "Master analyst of positional structures & endgame calculation",
+    ],
   },
   {
     img: coachRahul,
@@ -53,8 +54,8 @@ const staticCoaches = [
     achievements: [
       "First Runner-up in Mumbai Open competitive chess tournaments",
       "Active competitive tournament player representing state events",
-      "Specializes in middle-game pawn structures and tactical prep"
-    ]
+      "Specializes in middle-game pawn structures and tactical prep",
+    ],
   },
   {
     img: gm,
@@ -65,58 +66,97 @@ const staticCoaches = [
     achievements: [
       "Recognized online chess content creator & popular streamer",
       "Specialist in Coach vs Student handicap teaching exhibitions",
-      "Experienced organizer of online team challenges & local leagues"
-    ]
-  }
+      "Experienced organizer of online team challenges & local leagues",
+    ],
+  },
 ];
 
 export const Coaches = () => {
   const [coaches, setCoaches] = useState<any[]>(staticCoaches);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
+  // Fetch from Sanity
   useEffect(() => {
     const fetchCoaches = async () => {
       try {
-        const query = '*[_type == "coach"]';
-        const data = await client.fetch(query);
+        const data = await client.fetch('*[_type == "coach"]');
         if (data && data.length > 0) {
-          const formatted = data.map((c: any) => ({
-            img: c.image ? urlFor(c.image).url() : "https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?q=80&w=800&auto=format&fit=crop",
-            name: c.name,
-            title: c.title,
-            rating: c.rating,
-            specialization: c.specialization || "Chess Instructor",
-            achievements: c.achievements || [],
-          }));
-          setCoaches(formatted);
+          setCoaches(
+            data.map((c: any) => ({
+              img: c.image
+                ? urlFor(c.image).url()
+                : "https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?q=80&w=800&auto=format&fit=crop",
+              name: c.name,
+              title: c.title,
+              rating: c.rating,
+              specialization: c.specialization || "Chess Instructor",
+              achievements: c.achievements || [],
+            }))
+          );
         }
-      } catch (error) {
-        console.error("Sanity fetch error (Coaches):", error);
+      } catch (err) {
+        console.error("Sanity fetch error (Coaches):", err);
       }
     };
     fetchCoaches();
   }, []);
 
+  // Nested horizontal Lenis instance
+  useEffect(() => {
+    if (!wrapperRef.current || !contentRef.current) return;
+
+    const lenis = new Lenis({
+      wrapper: wrapperRef.current,
+      content: contentRef.current,
+      orientation: "horizontal",
+      gestureOrientation: "both",
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+    });
+
+    let rafId: number;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
   return (
     <section id="coaches" className="py-20 sm:py-32 bg-background border-t border-border/40">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-14 sm:mb-20">
-          <Reveal className="text-center">
-            <p className="eyebrow uppercase">Coaches</p>
-            <h2 className="display-2 mt-3 text-4xl sm:text-6xl text-foreground uppercase tracking-tight">
-              Learn from certified players.
-            </h2>
-          </Reveal>
-        </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 mb-14 sm:mb-20">
+        <Reveal className="text-center">
+          <p className="eyebrow uppercase">Coaches</p>
+          <h2 className="display-2 mt-3 text-4xl sm:text-6xl text-foreground uppercase tracking-tight">
+            Learn from certified players.
+          </h2>
+        </Reveal>
       </div>
 
-      <div className="px-4 sm:px-6">
-        <div className="flex gap-6 overflow-x-auto pb-8 snap-x scrollbar-hide">
+      {/* Lenis horizontal scroll wrapper */}
+      <div
+        ref={wrapperRef}
+        className="overflow-x-hidden"
+        style={{ overflowY: "visible" }}
+      >
+        <div
+          ref={contentRef}
+          className="flex gap-6 px-4 sm:px-6 pb-8"
+          style={{ width: "max-content" }}
+        >
           {coaches.map((c) => (
             <div
               key={c.name}
-              className="w-[280px] sm:w-[340px] shrink-0 snap-start p-2"
+              className="w-[280px] sm:w-[340px] shrink-0"
             >
-              <div className="relative overflow-hidden bg-white border border-border/80 rounded-[2.2rem] shadow-md hover:shadow-xl transition-all duration-500 flex flex-col h-full hover:-translate-y-1">
+              <div className="overflow-hidden bg-white border border-border/80 rounded-[2.2rem] shadow-md hover:shadow-xl transition-all duration-500 flex flex-col h-full hover:-translate-y-1">
                 {/* Header accent */}
                 <div className="h-2.5 w-full bg-cta-gradient" />
 
@@ -136,11 +176,13 @@ export const Coaches = () => {
                     {c.name}
                   </h3>
                   <div className="flex flex-col gap-1 items-center mb-4">
-                    <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${
-                      c.title === "National Instructor"
-                        ? "bg-brand-coral/10 text-brand-coral border border-brand-coral/20"
-                        : "bg-brand-blue/10 text-brand-blue border border-brand-blue/20"
-                    }`}>
+                    <span
+                      className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${
+                        c.title === "National Instructor"
+                          ? "bg-brand-coral/10 text-brand-coral border border-brand-coral/20"
+                          : "bg-brand-blue/10 text-brand-blue border border-brand-blue/20"
+                      }`}
+                    >
                       {c.title}
                     </span>
                     <span className="text-[10px] font-bold text-muted-foreground tracking-wider uppercase">
@@ -161,12 +203,13 @@ export const Coaches = () => {
                     Key Achievements
                   </p>
                   <ul className="text-left w-full space-y-2 text-[12px] text-muted-foreground font-medium flex-1">
-                    {Array.isArray(c.achievements) && c.achievements.map((ach: string, idx: number) => (
-                      <li key={idx} className="flex gap-2 items-start leading-tight">
-                        <span className="text-brand-coral shrink-0 text-[10px] mt-0.5">✦</span>
-                        <span>{ach}</span>
-                      </li>
-                    ))}
+                    {Array.isArray(c.achievements) &&
+                      c.achievements.map((ach: string, idx: number) => (
+                        <li key={idx} className="flex gap-2 items-start leading-tight">
+                          <span className="text-brand-coral shrink-0 text-[10px] mt-0.5">✦</span>
+                          <span>{ach}</span>
+                        </li>
+                      ))}
                   </ul>
                 </div>
 
