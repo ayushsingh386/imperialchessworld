@@ -45,7 +45,7 @@ const staticCoaches = [
     ]
   },
   {
-    img: c4,
+    img: coachRahul,
     name: "Rahul Kamath",
     title: "FIDE Certified Coach",
     rating: "FIDE Rated Player",
