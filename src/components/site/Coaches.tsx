@@ -73,8 +73,14 @@ const staticCoaches = [
 
 export const Coaches = () => {
   const [coaches, setCoaches] = useState<any[]>(staticCoaches);
+  const [isTouch, setIsTouch] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+
+  // Detect touch device once on mount
+  useEffect(() => {
+    setIsTouch(window.matchMedia("(hover: none) and (pointer: coarse)").matches);
+  }, []);
 
   // Fetch from Sanity
   useEffect(() => {
@@ -102,8 +108,9 @@ export const Coaches = () => {
     fetchCoaches();
   }, []);
 
-  // Nested horizontal Lenis instance
+  // Nested horizontal Lenis instance — desktop only
   useEffect(() => {
+    if (isTouch) return; // skip on mobile, use native scroll
     if (!wrapperRef.current || !contentRef.current) return;
 
     const lenis = new Lenis({
@@ -127,7 +134,7 @@ export const Coaches = () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
+  }, [isTouch]);
 
   return (
     <section id="coaches" className="py-20 sm:py-32 bg-background border-t border-border/40">
@@ -140,11 +147,11 @@ export const Coaches = () => {
         </Reveal>
       </div>
 
-      {/* Lenis horizontal scroll wrapper */}
+      {/* Scroll wrapper: native on touch, Lenis on desktop */}
       <div
         ref={wrapperRef}
-        className="overflow-x-hidden"
-        style={{ overflowY: "visible" }}
+        className={isTouch ? "overflow-x-auto scrollbar-hide" : "overflow-x-hidden"}
+        style={{ overflowY: "visible", WebkitOverflowScrolling: "touch" } as React.CSSProperties}
       >
         <div
           ref={contentRef}
