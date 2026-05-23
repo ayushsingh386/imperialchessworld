@@ -2,16 +2,16 @@
 import React from 'react';
 
 const COUNTRIES = [
-  { name: "India", flag: "🇮🇳" },
-  { name: "USA", flag: "🇺🇸" },
-  { name: "Australia", flag: "🇦🇺" },
-  { name: "UK", flag: "🇬🇧" },
-  { name: "Canada", flag: "🇨🇦" },
-  { name: "UAE", flag: "🇦🇪" },
-  { name: "Singapore", flag: "🇸🇬" },
-  { name: "Germany", flag: "🇩🇪" },
-  { name: "France", flag: "🇫🇷" },
-  { name: "Japan", flag: "🇯🇵" },
+  { name: "India", flag: "https://flagcdn.com/w40/in.png" },
+  { name: "USA", flag: "https://flagcdn.com/w40/us.png" },
+  { name: "Australia", flag: "https://flagcdn.com/w40/au.png" },
+  { name: "UK", flag: "https://flagcdn.com/w40/gb.png" },
+  { name: "Canada", flag: "https://flagcdn.com/w40/ca.png" },
+  { name: "UAE", flag: "https://flagcdn.com/w40/ae.png" },
+  { name: "Singapore", flag: "https://flagcdn.com/w40/sg.png" },
+  { name: "Germany", flag: "https://flagcdn.com/w40/de.png" },
+  { name: "France", flag: "https://flagcdn.com/w40/fr.png" },
+  { name: "Japan", flag: "https://flagcdn.com/w40/jp.png" },
 ];
 
 export const Marquee = ({ items, speed = 40, direction = 'left' }: { items: any[], speed?: number, direction?: 'left' | 'right' }) => {
@@ -29,7 +29,7 @@ export const Marquee = ({ items, speed = 40, direction = 'left' }: { items: any[
               </span>
             ) : (
               <div className="flex items-center gap-3 bg-white border border-border/60 px-6 py-3 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                <span className="text-2xl">{item.flag}</span>
+                <img src={item.flag} alt={item.name} className="w-6 h-auto object-contain rounded-[3px] shadow-sm" />
                 <span className="text-sm font-bold text-black uppercase tracking-widest">{item.name}</span>
               </div>
             )}

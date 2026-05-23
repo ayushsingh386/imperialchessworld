@@ -1,7 +1,7 @@
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { DemoInfo } from "@/components/site/DemoInfo";
-import { WhyArcher } from "@/components/site/WhyArcher";
+import { WhyImperial } from "@/components/site/WhyImperial";
 import { RotatingSyllabus } from "@/components/site/RotatingSyllabus";
 import { Coaches } from "@/components/site/Coaches";
 import { Testimonials } from "@/components/site/Testimonials";
@@ -35,7 +35,7 @@ const Index = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Nav />
       <Hero />
-      <WhyArcher />
+      <WhyImperial />
       <RotatingSyllabus />
       <Coaches />
       <Testimonials />

@@ -8,6 +8,7 @@ const footerCols = [
       { label: "Beginner Level", to: "/courses/beginner" },
       { label: "Advanced Beginner", to: "/courses/advanced-beginner" },
       { label: "Intermediate Level", to: "/courses/intermediate" },
+      { label: "Semi-Advanced Level", to: "/courses/semi-advanced" },
       { label: "Advanced Level", to: "/courses/advanced" },
       { label: "Expert Level", to: "/courses/expert" },
       { label: "Master Level", to: "/courses/master" },
@@ -55,7 +56,7 @@ export const Footer = () => (
       <div className="flex flex-col md:flex-row justify-between gap-16 mb-20">
         <div className="max-w-xs">
           <Link to="/">
-            <img src={logo} alt="Imperial Chess World" className="h-12 w-auto object-contain mb-8" />
+            <img src={logo} alt="Imperial Chess World" className="h-20 w-auto object-contain mb-8" />
           </Link>
           <p className="text-sm text-muted-foreground leading-relaxed font-medium">
             World-class chess coaching, programs, tournaments and mentorship from grandmasters. Empowering the next generation of strategic thinkers.

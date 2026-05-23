@@ -1,6 +1,7 @@
 import courseBeginner from "@/assets/course-beginner.png";
 import courseAdvBeginner from "@/assets/course-adv-beginner.png";
 import courseIntermediate from "@/assets/course-intermediate.png";
+import courseSemiAdvanced from "@/assets/course-expert-v2.png";
 import courseAdvanced from "@/assets/course-advanced.png";
 import courseMaster from "@/assets/course-expert-v3.png";
 import courseExpert from "@/assets/course-master-v3.jpg";
@@ -55,6 +56,18 @@ export const COURSES: Course[] = [
     avatar: courseIntermediate,
   },
   {
+    slug: "semi-advanced",
+    title: "Semi-Advanced Level",
+    ageRange: "Ages 9–13 · Refining strategy",
+    tagline: "Bridge the gap between tactics and positional play.",
+    duration: "12 weeks · 2 sessions / week",
+    description:
+      "Transition from intermediate tactics to deep positional thinking, complex endgames, and advanced calculation techniques.",
+    highlights: ["Positional strategy", "Active defense", "Endgame planning"],
+    curriculum: [],
+    avatar: courseSemiAdvanced,
+  },
+  {
     slug: "advanced",
     title: "Advanced Level",
     ageRange: "Ages 10+ · Competitive",
@@ -67,28 +80,28 @@ export const COURSES: Course[] = [
     avatar: courseAdvanced,
   },
   {
-    slug: "master",
-    title: "Master Level",
-    ageRange: "FIDE Rated Players",
-    tagline: "Get FIDE Title.",
-    duration: "Bespoke · GM Mentorship",
-    description:
-      "Bespoke one-on-one training with grandmasters for players aiming for international titles.",
-    highlights: ["1:1 GM Mentor", "Psychology", "Title Roadmap"],
-    curriculum: [],
-    avatar: courseMaster,
-  },
-  {
     slug: "expert",
     title: "Expert Level",
     ageRange: "Tournament Players",
-    tagline: "Journey to Grandmaster.",
+    tagline: "Get FIDE Title.",
     duration: "Custom · 4 sessions / week",
     description:
       "Elite training focusing on deep positional mastery and high-level tournament preparation.",
     highlights: ["Positional play", "Prophylaxis", "Elite tactics"],
     curriculum: [],
     avatar: courseExpert,
+  },
+  {
+    slug: "master",
+    title: "Master Level",
+    ageRange: "FIDE Rated Players",
+    tagline: "The Way to Grandmaster.",
+    duration: "Bespoke · GM Mentorship",
+    description:
+      "Bespoke one-on-one training with grandmasters for players aiming for international titles.",
+    highlights: ["1:1 GM Mentor", "Psychology", "Title Roadmap"],
+    curriculum: [],
+    avatar: courseMaster,
   },
 ];
 

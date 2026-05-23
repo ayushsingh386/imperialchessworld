@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { client, urlFor } from "@/lib/sanity";
 
 const staticHero = {
-  title: "Think. Plan. \nWin.",
+  title: "Think,\n Plan, \nWin",
   subtitle: "",
   primaryButtonText: "Book your free trial",
   primaryButtonLink: "/free-trial",
@@ -112,10 +112,6 @@ export const Hero = () => {
             <div className="absolute inset-0 flex flex-col">
               <div className="flex-1 flex items-center justify-center px-6 text-center">
                 <div className="max-w-3xl animate-fade-in">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-4 py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/90 font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand-coral animate-pulse" />
-                    Now enrolling · Spring cohort
-                  </span>
                   <h1 className="text-4xl sm:text-6xl md:text-7xl font-medium mt-5 text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.35)] leading-[1.1] tracking-tight uppercase whitespace-pre-line break-words">
                     {hero.title}
                   </h1>
@@ -141,13 +137,13 @@ export const Hero = () => {
 
                   <div className="mt-10 flex items-center justify-center gap-8 text-white/80 text-[10px] font-medium uppercase tracking-widest">
                     <div className="flex items-center gap-2">
-                      <span className="text-base text-white">2K+</span>
+                      <span className="text-base text-white">5K+</span>
                       <span>Students</span>
                     </div>
                     <span className="h-3 w-px bg-white/20" />
                     <div className="flex items-center gap-2">
-                      <span className="text-base text-white">15</span>
-                      <span>Grandmasters</span>
+                      <span className="text-base text-white">500+</span>
+                      <span>Rated Players</span>
                     </div>
                   </div>
                 </div>

@@ -6,9 +6,10 @@ const courseLinks = [
   { to: "/courses/beginner", label: "Beginner Level", meta: "Ages 4–7 · Just starting out" },
   { to: "/courses/advanced-beginner", label: "Advanced Beginner", meta: "Ages 6–9 · Knows the basics" },
   { to: "/courses/intermediate", label: "Intermediate Level", meta: "Ages 8–12 · Ready for tactics" },
+  { to: "/courses/semi-advanced", label: "Semi-Advanced Level", meta: "Ages 9–13 · Refining strategy" },
   { to: "/courses/advanced", label: "Advanced Level", meta: "Ages 10+ · Competitive play" },
-  { to: "/courses/master", label: "Master Level", meta: "Get FIDE Title" },
-  { to: "/courses/expert", label: "Expert Level", meta: "Journey to Grandmaster" },
+  { to: "/courses/expert", label: "Expert Level", meta: "Get FIDE Title" },
+  { to: "/courses/master", label: "Master Level", meta: "The Way to Grandmaster" },
 ];
 
 const pages = [
@@ -39,8 +40,8 @@ export const Nav = () => {
     >
       <nav className="mx-auto max-w-7xl px-3 sm:px-5 md:px-6 lg:px-8 flex items-center justify-between gap-1.5 md:gap-2 lg:gap-2.5 text-[13px]">
         <Link to="/" className="flex items-center group transition-all duration-300 shrink-0">
-          <div className="flex items-center gap-3 transition-all px-2 py-1">
-            <img src={logo} alt="Imperial Chess World" className="h-7 sm:h-8 md:h-7 lg:h-10 w-auto scale-x-110 object-contain mix-blend-multiply rounded-2xl" />
+          <div className="flex items-center justify-center transition-all duration-300 bg-white border-[3px] border-white rounded-xl sm:rounded-2xl shadow-md px-3 py-1.5 sm:px-4 sm:py-2 group-hover:shadow-lg group-hover:scale-[1.02]">
+            <img src={logo} alt="Imperial Chess World" className="h-8 sm:h-10 md:h-10 lg:h-12 w-auto object-contain mix-blend-multiply" />
           </div>
         </Link>
 
@@ -123,7 +124,7 @@ export const Nav = () => {
       {open && (
         <div className="md:hidden fixed inset-x-4 top-[72px] sm:top-[88px] z-[60] animate-in fade-in slide-in-from-top-4 duration-500">
           <div className="bg-white/70 backdrop-blur-2xl border border-border/40 rounded-3xl shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] overflow-hidden">
-            <div className="p-6 max-h-[80vh] overflow-y-auto custom-scrollbar">
+            <div className="p-6 max-h-[80vh] overflow-y-auto custom-scrollbar" data-lenis-prevent>
               <nav className="flex-1">
                 <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground mb-6">Navigation</p>
                 <div className="flex flex-col gap-2">
@@ -156,7 +157,7 @@ export const Nav = () => {
                                     <div className="text-[11px] font-bold text-black">{c.label}</div>
                                     <div className="text-[9px] text-muted-foreground uppercase tracking-widest mt-0.5 font-medium">{c.meta.split('·')[0]}</div>
                                   </div>
-                                  <span className="text-muted-foreground text-[10px]">→</span>
+                                  <span className="text-sm sm:text-lg">♘</span>
                                 </Link>
                               ))}
                             </div>

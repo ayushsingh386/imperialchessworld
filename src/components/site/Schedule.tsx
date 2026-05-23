@@ -153,7 +153,7 @@ export const Schedule = () => {
                   </label>
                   <div className="flex gap-2">
                     <div className="flex items-center gap-2 px-3 sm:px-4 bg-surface border border-border rounded-full text-[12px] sm:text-sm whitespace-nowrap">
-                      🇮🇳 +91
+                      <img src="https://flagcdn.com/w40/in.png" alt="India" className="w-5 h-auto object-contain rounded-[2px]" /> +91
                     </div>
                     <input
                       name="whatsapp"
