@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { client, urlFor } from "@/lib/sanity";
 import coachPradip from "@/assets/coach-pradip.png";
 import c2 from "@/assets/coach-2.jpg";
@@ -72,7 +72,6 @@ const staticCoaches = [
 
 export const Coaches = () => {
   const [coaches, setCoaches] = useState<any[]>(staticCoaches);
-  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const fetchCoaches = async () => {
@@ -97,15 +96,6 @@ export const Coaches = () => {
     fetchCoaches();
   }, []);
 
-  const handleScroll = (direction: "left" | "right") => {
-    if (!scrollRef.current) return;
-    const cardWidth = scrollRef.current.querySelector("div")?.offsetWidth ?? 364;
-    scrollRef.current.scrollBy({
-      left: direction === "left" ? -(cardWidth + 24) : (cardWidth + 24),
-      behavior: "smooth",
-    });
-  };
-
   return (
     <section id="coaches" className="py-20 sm:py-32 bg-background border-t border-border/40 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -118,113 +108,75 @@ export const Coaches = () => {
           </Reveal>
         </div>
 
-        {/* Scrollable Container Wrapper */}
-        <div className="relative group">
+        <div className="flex gap-6 overflow-x-auto pb-8 snap-x scrollbar-hide">
+          {coaches.map((c) => (
+            <div
+              key={c.name}
+              className="w-[280px] sm:w-[340px] shrink-0 snap-start p-2"
+            >
+              <div className="relative overflow-hidden bg-white border border-border/80 rounded-[2.2rem] shadow-md hover:shadow-xl transition-all duration-500 flex flex-col h-full hover:-translate-y-1">
+                {/* Header accent */}
+                <div className="h-2.5 w-full bg-cta-gradient" />
 
-          {/* Left Arrow Button */}
-          <button
-            onClick={() => handleScroll("left")}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-border bg-white/90 hover:bg-white text-black flex items-center justify-center shadow-lg backdrop-blur-md transition-all duration-200 active:scale-90 hover:scale-105 opacity-0 group-hover:opacity-100 pointer-events-auto -translate-x-1/2"
-            aria-label="Scroll left"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M15 19l-7-7 7-7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-
-          {/* Right Arrow Button */}
-          <button
-            onClick={() => handleScroll("right")}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-border bg-white/90 hover:bg-white text-black flex items-center justify-center shadow-lg backdrop-blur-md transition-all duration-200 active:scale-90 hover:scale-105 opacity-0 group-hover:opacity-100 pointer-events-auto translate-x-1/2"
-            aria-label="Scroll right"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-
-          {/* Card Slider */}
-          <div
-            ref={scrollRef}
-            className="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {coaches.map((c) => (
-              <div
-                key={c.name}
-                className="w-[280px] sm:w-[340px] shrink-0 snap-start p-2"
-              >
-                <div className="relative overflow-hidden bg-white border border-border/80 rounded-[2.2rem] shadow-md hover:shadow-xl transition-all duration-500 flex flex-col h-full hover:-translate-y-1">
-                  {/* ID Badge Header Decoration */}
-                  <div className="h-2.5 w-full bg-cta-gradient" />
-
-                  <div className="p-6 flex flex-col items-center text-center flex-1">
-                    {/* Photo Frame */}
-                    <div className="relative mb-5">
-                      <div className="w-28 h-28 rounded-full overflow-hidden border-[4px] border-white shadow-md bg-surface">
-                        <img
-                          src={c.img}
-                          alt={c.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      {/* FIDE Seal Icon */}
-                      <div className="absolute -bottom-1 -right-1 bg-black text-white rounded-full p-1.5 shadow-md border-2 border-white flex items-center justify-center">
-                        <span className="text-[10px] leading-none">♔</span>
-                      </div>
+                <div className="p-6 flex flex-col items-center text-center flex-1">
+                  {/* Photo */}
+                  <div className="relative mb-5">
+                    <div className="w-28 h-28 rounded-full overflow-hidden border-[4px] border-white shadow-md bg-surface">
+                      <img src={c.img} alt={c.name} className="w-full h-full object-cover" />
                     </div>
-
-                    {/* Name and Rating */}
-                    <h3 className="text-lg font-extrabold text-black uppercase tracking-tight mb-1">
-                      {c.name}
-                    </h3>
-                    <div className="flex flex-col gap-1 items-center mb-4">
-                      <span
-                        className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${
-                          c.title === "National Instructor"
-                            ? "bg-brand-coral/10 text-brand-coral border border-brand-coral/20"
-                            : "bg-brand-blue/10 text-brand-blue border border-brand-blue/20"
-                        }`}
-                      >
-                        {c.title}
-                      </span>
-                      <span className="text-[10px] font-bold text-muted-foreground tracking-wider uppercase">
-                        {c.rating}
-                      </span>
+                    <div className="absolute -bottom-1 -right-1 bg-black text-white rounded-full p-1.5 shadow-md border-2 border-white flex items-center justify-center">
+                      <span className="text-[10px] leading-none">♔</span>
                     </div>
-
-                    {/* Specialization */}
-                    <p className="text-[9px] font-black text-black/40 uppercase tracking-widest border-t border-border/60 pt-4 w-full mb-2">
-                      Specialization
-                    </p>
-                    <p className="text-xs font-semibold text-black/80 mb-5 italic leading-tight">
-                      "{c.specialization}"
-                    </p>
-
-                    {/* Achievements Checklist */}
-                    <p className="text-[9px] font-black text-black/40 uppercase tracking-widest border-t border-border/60 pt-4 w-full mb-3">
-                      Key Achievements
-                    </p>
-                    <ul className="text-left w-full space-y-2 text-[12px] text-muted-foreground font-medium flex-1">
-                      {c.achievements && Array.isArray(c.achievements) ? c.achievements.map((ach: string, idx: number) => (
-                        <li key={idx} className="flex gap-2 items-start leading-tight">
-                          <span className="text-brand-coral shrink-0 text-[10px] mt-0.5">✦</span>
-                          <span>{ach}</span>
-                        </li>
-                      )) : null}
-                    </ul>
                   </div>
 
-                  {/* ID Card Footer */}
-                  <div className="bg-surface/50 border-t border-border/40 py-3.5 px-6 text-center">
-                    <span className="text-[9px] font-black text-muted-foreground/60 uppercase tracking-[0.25em]">
-                      FIDE ACCREDITED PROFILE
+                  {/* Name & title */}
+                  <h3 className="text-lg font-extrabold text-black uppercase tracking-tight mb-1">
+                    {c.name}
+                  </h3>
+                  <div className="flex flex-col gap-1 items-center mb-4">
+                    <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${
+                      c.title === "National Instructor"
+                        ? "bg-brand-coral/10 text-brand-coral border border-brand-coral/20"
+                        : "bg-brand-blue/10 text-brand-blue border border-brand-blue/20"
+                    }`}>
+                      {c.title}
+                    </span>
+                    <span className="text-[10px] font-bold text-muted-foreground tracking-wider uppercase">
+                      {c.rating}
                     </span>
                   </div>
+
+                  {/* Specialization */}
+                  <p className="text-[9px] font-black text-black/40 uppercase tracking-widest border-t border-border/60 pt-4 w-full mb-2">
+                    Specialization
+                  </p>
+                  <p className="text-xs font-semibold text-black/80 mb-5 italic leading-tight">
+                    "{c.specialization}"
+                  </p>
+
+                  {/* Achievements */}
+                  <p className="text-[9px] font-black text-black/40 uppercase tracking-widest border-t border-border/60 pt-4 w-full mb-3">
+                    Key Achievements
+                  </p>
+                  <ul className="text-left w-full space-y-2 text-[12px] text-muted-foreground font-medium flex-1">
+                    {Array.isArray(c.achievements) && c.achievements.map((ach: string, idx: number) => (
+                      <li key={idx} className="flex gap-2 items-start leading-tight">
+                        <span className="text-brand-coral shrink-0 text-[10px] mt-0.5">✦</span>
+                        <span>{ach}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Footer */}
+                <div className="bg-surface/50 border-t border-border/40 py-3.5 px-6 text-center">
+                  <span className="text-[9px] font-black text-muted-foreground/60 uppercase tracking-[0.25em]">
+                    FIDE ACCREDITED PROFILE
+                  </span>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
