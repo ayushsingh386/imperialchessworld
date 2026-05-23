@@ -74,7 +74,8 @@ export const Hero = () => {
     const onScroll = () => {
       const rect = sectionRef.current?.getBoundingClientRect();
       if (!rect) return;
-      scrollY = -rect.top * 0.12;
+      // Clamp to 0 so the image never shifts downward when scrolling back up
+      scrollY = Math.min(0, -rect.top * 0.12);
       schedule();
     };
 
@@ -102,7 +103,7 @@ export const Hero = () => {
                 <img
                   src={hero.image}
                   alt="Hero Chess"
-                  className="w-full h-full object-cover opacity-80 scale-[1.05]"
+                  className="w-full h-full object-cover opacity-80 scale-[1.12]"
                 />
               </div>
             </div>
