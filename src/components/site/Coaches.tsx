@@ -97,7 +97,7 @@ export const Coaches = () => {
   }, []);
 
   return (
-    <section id="coaches" className="py-20 sm:py-32 bg-background border-t border-border/40 overflow-hidden">
+    <section id="coaches" className="py-20 sm:py-32 bg-background border-t border-border/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-14 sm:mb-20">
           <Reveal className="text-center">
@@ -107,7 +107,9 @@ export const Coaches = () => {
             </h2>
           </Reveal>
         </div>
+      </div>
 
+      <div className="px-4 sm:px-6">
         <div className="flex gap-6 overflow-x-auto pb-8 snap-x scrollbar-hide">
           {coaches.map((c) => (
             <div
