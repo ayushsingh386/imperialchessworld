@@ -34,15 +34,15 @@ export const WhyImperial = () => {
             </div>
             <span className="text-sm font-medium uppercase tracking-widest text-muted-foreground">Innovative Learning</span>
           </div>
-          
+
           <h2 className="text-4xl sm:text-5xl font-bold text-black mb-8 uppercase tracking-tight text-center">
             Why Imperial?
           </h2>
-          
+
           <p className="max-w-4xl mx-auto text-lg text-muted-foreground font-medium leading-relaxed text-center">
             Imperial Chess World, a brand under Brainova Learning Private Limited, is one of India’s most respected and fast-growing chess education platforms. Established in 2016, we are committed to nurturing the next generation of strategic thinkers through the power of chess.
             <br /><br />
-            With a presence in 5 countries, a team of 20+ certified coaches, and over 5000 students trained, Imperial Chess World has become a trusted name for chess learning — from early beginners to advanced national-level players. We have successfully organized 100+ tournaments and partnered with 7 leading schools to integrate structured chess education into their curriculum.
+            With a presence in all countries, a team of 50+ certified coaches, and over 5000 students trained, Imperial Chess World has become a trusted name for chess learning — from early beginners to advanced national-level players. We have successfully organized 300+ tournaments and partnered with 20 leading schools to integrate structured chess education into their curriculum.
           </p>
         </Reveal>
 

@@ -12,7 +12,7 @@ export const Contact = () => {
     const formData = new FormData(e.target as HTMLFormElement);
     const data = Object.fromEntries(formData.entries());
 
-    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyN-YOUR-SCRIPT-ID-HERE/exec";
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwu2azAtBRH0dDIfWcZ9mgCxbNVW0T-VaykP3iKna-2u4Z47-mLeX2zrguZB109WqGMZg/exec";
 
     try {
       setLoading(true);

@@ -13,8 +13,7 @@ const staticCoaches = [
     img: coachPradip,
     name: "Pradip Suthar",
     title: "National Instructor",
-    rating: "FIDE NI (2023)",
-    specialization: "Tactical Foundations & Game Analysis",
+    specialization: "Strategical Thinking and Endgame Mastery",
     achievements: [
       "Awarded official FIDE National Instructor title in 2023",
       "Over 5+ years of strategic chess coaching experience",
@@ -25,7 +24,6 @@ const staticCoaches = [
     img: c2,
     name: "Aniket Garud",
     title: "FIDE Certified Coach",
-    rating: "FIDE Rated 1513",
     specialization: "Grassroots & Intermediate Training",
     achievements: [
       "Head Coach for Intermediate training programs at ICW",
@@ -142,7 +140,7 @@ export const Coaches = () => {
         <Reveal className="text-center">
           <p className="eyebrow uppercase">Coaches</p>
           <h2 className="display-2 mt-3 text-4xl sm:text-6xl text-foreground uppercase tracking-tight">
-            Learn from certified players.
+            Learn from certified coaches.
           </h2>
         </Reveal>
       </div>
@@ -192,9 +190,7 @@ export const Coaches = () => {
                     >
                       {c.title}
                     </span>
-                    <span className="text-[10px] font-bold text-muted-foreground tracking-wider uppercase">
-                      {c.rating}
-                    </span>
+                    
                   </div>
 
                   {/* Specialization */}

@@ -31,3 +31,5 @@ dist-ssr
 *.webm
 *.mp3
 *.wav
+
+.vercel
