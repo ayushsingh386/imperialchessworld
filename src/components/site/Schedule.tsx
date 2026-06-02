@@ -473,7 +473,6 @@ export const Schedule = () => {
                     value={selectedCountry?.code ?? ""}
                     onChange={handleCountryChange}
                     required
-                    showAlphaBar
                   />
                 </Field>
 
