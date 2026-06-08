@@ -1,13 +1,14 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchTournaments } from '@/lib/tournaments';
-import { getTournamentStatus } from '@/lib/supabase';
+import { getTournamentStatus, supabase } from '@/lib/supabase';
 import { TournamentCard } from '@/components/tournaments/TournamentCard';
 import { SkeletonCard } from '@/components/tournaments/SkeletonCard';
 import { ShareModal } from '@/components/tournaments/ShareModal';
 import type { Tournament, TournamentStatus } from '@/lib/supabase';
-import { Search, Trophy } from 'lucide-react';
+import { Search, Plus, LayoutDashboard, LogIn } from 'lucide-react';
 import { PageLayout } from '@/components/site/PageLayout';
+import { Link } from 'react-router-dom';
 
 const STATUS_TABS: { label: string; value: TournamentStatus | 'all' }[] = [
   { label: 'All', value: 'all' },
@@ -23,7 +24,13 @@ export default function TournamentsPage() {
   const [statusFilter, setStatusFilter] = useState<TournamentStatus | 'all'>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [shareTarget, setShareTarget] = useState<Tournament | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setIsAdmin(!!data.session);
+    });
+  }, []);
   const { data: tournaments = [], isLoading, error } = useQuery({
     queryKey: ['tournaments'],
     queryFn: fetchTournaments,
@@ -116,6 +123,36 @@ export default function TournamentsPage() {
       </section>
 
       <ShareModal tournament={shareTarget} onClose={() => setShareTarget(null)} />
+
+      {/* Floating Admin Button */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+        {isAdmin ? (
+          <>
+            <Link
+              to="/admin/tournaments"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-border shadow-lg text-xs font-bold uppercase tracking-widest text-foreground hover:bg-muted transition-all"
+            >
+              <LayoutDashboard size={14} />
+              Dashboard
+            </Link>
+            <Link
+              to="/admin/tournaments/new"
+              className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-foreground text-background shadow-xl text-xs font-bold uppercase tracking-widest hover:opacity-80 transition-all"
+            >
+              <Plus size={16} />
+              Add Tournament
+            </Link>
+          </>
+        ) : (
+          <Link
+            to="/admin/login"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/80 backdrop-blur border border-border shadow text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-all"
+          >
+            <LogIn size={11} />
+            Admin Login
+          </Link>
+        )}
+      </div>
     </PageLayout>
   );
 }
