@@ -1,70 +1,93 @@
 import { useEffect, useState, useRef } from "react";
 import { client, urlFor } from "@/lib/sanity";
-import coachPradip from "@/assets/coach-pradip.png";
-import c2 from "@/assets/coach-2.jpg";
-import c3 from "@/assets/coach-3.jpg";
+import coachPradip from "@/assets/coach-pradip.jpg";
+import coachAniket from "@/assets/coach-aniket.jpg";
+import coachInderjeet from "@/assets/coach-inderjeet.jpg";
 import coachRahul from "@/assets/coach-rahul.png";
 import gm from "@/assets/grandmaster.jpg";
+import coachArpit from "@/assets/coach-arpit.jpg";
+import coachShamika from "@/assets/coach-shamika.jpg";
 import { Reveal } from "./Reveal";
 import Lenis from "lenis";
 
 const staticCoaches = [
   {
+    img: coachAniket,
+    name: "Aniket Garud",
+    title: "Founder & Head Coach",
+    specialization: "Grassroots & Intermediate Training",
+    objectPosition: "center 23%",
+    transform: "scale(1.2) translateY(2%)",
+    achievements: [
+      "More than 12+ years of chess teaching and professional coaching experience",
+      "Founder and Head Coach of Imperial Chess World, training 1000+ students",
+      "Passionate developer of youth talent, dedicating 12+ years to nurturing strategic thinking and logical reasoning in young minds",
+      "Coached at top schools including Billabong High and JBCN International",
+      "Organized over 100+ chess tournaments across regional and institutional circuits",
+      "Internationally FIDE rated player with multiple local tournament podium finishes",
+    ],
+  },
+  {
     img: coachPradip,
     name: "Pradip Suthar",
     title: "National Instructor",
-    specialization: "Strategical Thinking and Endgame Mastery",
+    specialization: "Lead Coach for Advanced & Master Students",
+    objectPosition: "center 20%",
+    transform: "scale(1.25) translateY(3%) translateX(3%)",
     achievements: [
-      "Awarded official FIDE National Instructor title in 2023",
-      "Over 5+ years of strategic chess coaching experience",
-      "Active tournament player across the Indian national circuit",
+      "Official FIDE National Instructor (NI) Title holder since 2023",
+      "Highly dedicated mentor for advanced competitive players, designing customized positional masterclasses that helped 50+ students attain initial FIDE ratings",
+      "Represented state in the 38th National Team Chess Championships",
+      "Competed in the Commonwealth Chess Championships (Open division)",
+      "Veteran competitor in National Amateur & FIDE rating open circuits",
+      "Master of positional maneuvering, specializing in Closed Sicilians & Ruy Lopez structures",
     ],
   },
   {
-    img: c2,
-    name: "Aniket Garud",
-    title: "FIDE Certified Coach",
-    specialization: "Grassroots & Intermediate Training",
+    img: coachShamika,
+    name: "Shamika Pal",
+    title: "National Arbiter",
+    specialization: "Expert Coach for Beginners & Intermediate",
+    objectPosition: "center 22%",
+    transform: "scale(1.25) translateY(2%)",
     achievements: [
-      "Head Coach for Intermediate training programs at ICW",
-      "Active competitive player on Chess.com with high rapid tier",
-      "Specialist in foundational tactical patterns and checkmates",
+      "Official FIDE National Arbiter (NA) licensed professional",
+      "8+ years of professional coaching experience training junior players",
+      "Deeply committed to promoting female participation in competitive chess, successfully organizing and coaching girls-only training programs",
+      "FIDE rated player with an active Rapid rating of 1541",
+      "Specialist in beginner & intermediate foundational development",
+      "Curriculum designer for specialized youth & girls-in-chess bootcamps",
     ],
   },
   {
-    img: c3,
+    img: coachInderjeet,
     name: "Inderjeet Mahindrakar",
     title: "FIDE Certified Coach",
-    rating: "FIDE Rated 2201",
     specialization: "Advanced Openings & Endgame Mastery",
+    objectPosition: "center 30%",
+    transform: "scale(1.25) translateY(6%)",
     achievements: [
-      "Peak Classical FIDE Rating of 2201 (Rapid 2003 / Blitz 2050)",
-      "Active competitive champion with Jalna & ICW affiliations",
-      "Master analyst of positional structures & endgame calculation",
+      "Champion of the Bihar Open Classical FIDE Rating Tournament (2026)",
+      "Committed FIDE Certified Coach with a proven track record of guiding intermediate students to district and state podium finishes",
+      "Champion of the 14th Ethugalpura International Rating Open (2024)",
+      "Runner-up in the Maharashtra State Amateur & Rapid Chess Championships",
+      "Represented India in the Commonwealth Under-20 Chess Championship",
+      "FIDE Standard Rating of 2201 (Rapid 2003 / Blitz 2050)",
     ],
   },
   {
-    img: coachRahul,
-    name: "Rahul Kamath",
-    title: "FIDE Certified Coach",
-    rating: "FIDE Rated Player",
-    specialization: "Middle-Game Tactics & Competitive Prep",
-    achievements: [
-      "First Runner-up in Mumbai Open competitive chess tournaments",
-      "Active competitive tournament player representing state events",
-      "Specializes in middle-game pawn structures and tactical prep",
-    ],
-  },
-  {
-    img: gm,
+    img: coachArpit,
     name: "Arpit Pandey",
-    title: "FIDE Certified Coach",
-    rating: "FIDE Rated Player",
-    specialization: "Online Chess Systems & Team Leagues",
+    title: "FIDE Rated Player",
+    specialization: "Middle-Game Strategy & Tournament Preparation",
+    objectPosition: "55% 20%",
+    transform: "scale(1.6) translateY(2%)",
     achievements: [
-      "Recognized online chess content creator & popular streamer",
-      "Specialist in Coach vs Student handicap teaching exhibitions",
-      "Experienced organizer of online team challenges & local leagues",
+      "Champion of the Winter Cup Classical Below 1600 Rating Tournament (2023), finishing undefeated with 8/9",
+      "Dedicated to virtual coaching and modern interactive game analysis, helping junior players build tactical calculation skills and strong tournament mindsets",
+      "Specialist in running Coach-vs-Student handicap simultaneous exhibitions to build rapid tactical reflexes",
+      "Active FIDE competitor across major national and international opens, including the Namma Bengaluru GM Open (2025)",
+      "Strong FIDE-rated active player with Standard rating of 1762 and Rapid rating of 1837",
     ],
   },
 ];
@@ -140,7 +163,7 @@ export const Coaches = () => {
         <Reveal className="text-center">
           <p className="eyebrow uppercase">Coaches</p>
           <h2 className="display-2 mt-3 text-4xl sm:text-6xl text-foreground uppercase tracking-tight">
-            Learn from certified coaches.
+            Learn from FIDE certified coaches.
           </h2>
         </Reveal>
       </div>
@@ -169,7 +192,15 @@ export const Coaches = () => {
                   {/* Photo */}
                   <div className="relative mb-5">
                     <div className="w-28 h-28 rounded-full overflow-hidden border-[4px] border-white shadow-md bg-surface">
-                      <img src={c.img} alt={c.name} className="w-full h-full object-cover" />
+                      <img
+                        src={c.img}
+                        alt={c.name}
+                        className="w-full h-full object-cover"
+                        style={{
+                          objectPosition: c.objectPosition || "center",
+                          transform: c.transform || undefined
+                        }}
+                      />
                     </div>
                     <div className="absolute -bottom-1 -right-1 bg-black text-white rounded-full p-1.5 shadow-md border-2 border-white flex items-center justify-center">
                       <span className="text-[10px] leading-none">♔</span>
@@ -182,15 +213,18 @@ export const Coaches = () => {
                   </h3>
                   <div className="flex flex-col gap-1 items-center mb-4">
                     <span
-                      className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${
-                        c.title === "National Instructor"
-                          ? "bg-brand-coral/10 text-brand-coral border border-brand-coral/20"
-                          : "bg-brand-blue/10 text-brand-blue border border-brand-blue/20"
-                      }`}
+                      className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${c.title === "National Instructor"
+                        ? "bg-brand-coral/10 text-brand-coral border border-brand-coral/20"
+                        : "bg-brand-blue/10 text-brand-blue border border-brand-blue/20"
+                        }`}
                     >
                       {c.title}
                     </span>
-                    
+                    {c.rating && (
+                      <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
+                        {c.rating}
+                      </span>
+                    )}
                   </div>
 
                   {/* Specialization */}
