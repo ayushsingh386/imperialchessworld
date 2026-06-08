@@ -5,6 +5,7 @@ import viaanPhoto from "@/assets/student-viaan.jpg";
 import shauryaPhoto from "@/assets/student-shaurya.png";
 import shreeyaPhoto from "@/assets/student-shreeya.jpg";
 import vihaPhoto from "@/assets/student-viha.jpg";
+import yashashreePhoto from "@/assets/student-yashashree.jpg";
 
 const ALL_ACHIEVEMENTS = [
   {
@@ -74,6 +75,20 @@ const ALL_ACHIEVEMENTS = [
       "📈 Top-ranked junior talent in regional age-group categories",
     ],
   },
+  {
+    name: "Yashashree Surve",
+    location: "India",
+    title: "Interzonal Intercollegiate Champion 2025",
+    photo: yashashreePhoto,
+    objectPosition: "center 18%",
+    photoHeight: "h-80",
+    points: [
+      "🏆 Winner — Interzonal Intercollegiate Chess Championship 2025",
+      "🥇 Winner — Intercollegiate Zone 2 Chess Championship 2025",
+      "🌐 Represented University of Mumbai at State & National Level (2 consecutive years)",
+      "🏅 Mumbai City District Under-19 Champion (twice)",
+    ],
+  },
 ];
 
 const AchievementsPage = () => (
@@ -89,12 +104,12 @@ const AchievementsPage = () => (
             <Reveal key={a.name} delay={i * 80}>
               <div className="group relative h-full flex flex-col overflow-hidden rounded-[2.5rem] border border-border/40 bg-surface/30 backdrop-blur-sm transition-all duration-500 hover:bg-surface hover:border-brand-coral/20 hover:shadow-[0_40px_100px_-40px_hsl(var(--foreground)/0.1)]">
                 {a.photo && (
-                  <div className="relative w-full h-64 overflow-hidden rounded-t-[2.5rem]">
+                  <div className={`relative w-full ${a.photoHeight || "h-64"} overflow-hidden rounded-t-[2.5rem]`}>
                     <img 
                       src={a.photo} 
                       alt={a.name} 
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" 
-                      style={{ objectPosition: a.objectPosition || "center" }} 
+                      style={{ objectPosition: a.objectPosition || "center", transform: a.transform || undefined }} 
                     />
                     <div className="absolute bottom-4 left-5 right-5 flex justify-between items-end">
                       <div className="drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)] flex flex-col items-start">
