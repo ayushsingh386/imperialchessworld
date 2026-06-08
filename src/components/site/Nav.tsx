@@ -15,6 +15,7 @@ const courseLinks = [
 const pages = [
   { to: "/about", label: "About Us" },
   { to: "/courses", label: "Courses" },
+  { to: "/tournaments", label: "Tournaments" },
   { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact Us" },
 ];
