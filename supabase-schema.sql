@@ -1,0 +1,100 @@
+-- ============================================================
+-- Imperial Chess World — Tournament Management Schema
+-- Run this in your Supabase SQL Editor
+-- ============================================================
+
+-- tournaments
+create table if not exists tournaments (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  description text,
+  organizer_name text not null,
+  contact_number text,
+  whatsapp_number text,
+  email text,
+  start_date date not null,
+  end_date date not null,
+  start_time time,
+  registration_deadline timestamptz,
+  entry_fee numeric(10,2) default 0,
+  max_participants integer,
+  thumbnail_url text,
+  banner_url text,
+  terms_and_conditions text,
+  is_published boolean default false,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+-- tournament_categories
+create table if not exists tournament_categories (
+  id uuid primary key default gen_random_uuid(),
+  tournament_id uuid references tournaments(id) on delete cascade,
+  category text check (category in ('Beginner', 'Intermediate', 'Advanced')),
+  tournament_link text,
+  unique(tournament_id, category)
+);
+
+-- tournament_registrations
+create table if not exists tournament_registrations (
+  id uuid primary key default gen_random_uuid(),
+  tournament_id uuid references tournaments(id) on delete cascade,
+  category text check (category in ('Beginner', 'Intermediate', 'Advanced')),
+  student_name text not null,
+  age integer,
+  mobile text not null,
+  email text not null,
+  lichess_id text not null,
+  lichess_username text,
+  lichess_rating integer,
+  registered_at timestamptz default now()
+);
+
+-- Indexes
+create index if not exists idx_registrations_tournament on tournament_registrations(tournament_id);
+create index if not exists idx_categories_tournament on tournament_categories(tournament_id);
+create index if not exists idx_tournaments_dates on tournaments(start_date, end_date);
+create index if not exists idx_tournaments_published on tournaments(is_published);
+
+-- ── Supabase Storage ─────────────────────────────────────────────────────────
+-- Run this in Supabase Dashboard → Storage → New Bucket:
+-- Bucket name: tournament-images
+-- Public: true
+-- Allowed MIME types: image/jpeg, image/png, image/webp
+-- Max file size: 5MB
+
+-- ── Row Level Security ────────────────────────────────────────────────────────
+-- Enable RLS
+alter table tournaments enable row level security;
+alter table tournament_categories enable row level security;
+alter table tournament_registrations enable row level security;
+
+-- Public: read published tournaments
+create policy "Public can view published tournaments"
+  on tournaments for select
+  using (is_published = true);
+
+-- Public: read categories of published tournaments
+create policy "Public can view categories"
+  on tournament_categories for select
+  using (
+    exists (select 1 from tournaments t where t.id = tournament_id and t.is_published = true)
+  );
+
+-- Public: insert registrations
+create policy "Anyone can register"
+  on tournament_registrations for insert
+  with check (true);
+
+-- Authenticated (admin): full access
+create policy "Admins can do everything on tournaments"
+  on tournaments for all
+  using (auth.role() = 'authenticated');
+
+create policy "Admins can do everything on categories"
+  on tournament_categories for all
+  using (auth.role() = 'authenticated');
+
+create policy "Admins can view all registrations"
+  on tournament_registrations for select
+  using (auth.role() = 'authenticated');

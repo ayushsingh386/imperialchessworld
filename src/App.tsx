@@ -18,6 +18,14 @@ import AchievementsPage from "./pages/Achievements.tsx";
 import Privacy from "./pages/Privacy.tsx";
 import Terms from "./pages/Terms.tsx";
 import Cookies from "./pages/Cookies.tsx";
+import TournamentsPage from "./pages/Tournaments.tsx";
+import TournamentDetailPage from "./pages/TournamentDetail.tsx";
+import TournamentRegisterPage from "./pages/TournamentRegister.tsx";
+import TournamentAdminPage from "./pages/admin/TournamentAdmin.tsx";
+import TournamentNewPage from "./pages/admin/TournamentNew.tsx";
+import TournamentEditPage from "./pages/admin/TournamentEdit.tsx";
+import TournamentRegistrationsPage from "./pages/admin/TournamentRegistrations.tsx";
+import { AdminLogin } from "./components/admin/AdminGuard.tsx";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
@@ -45,6 +53,16 @@ const App = () => (
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/cookies" element={<Cookies />} />
+          {/* Tournament — Public */}
+          <Route path="/tournaments" element={<TournamentsPage />} />
+          <Route path="/tournaments/:id" element={<TournamentDetailPage />} />
+          <Route path="/tournaments/:id/register" element={<TournamentRegisterPage />} />
+          {/* Tournament — Admin */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/tournaments" element={<TournamentAdminPage />} />
+          <Route path="/admin/tournaments/new" element={<TournamentNewPage />} />
+          <Route path="/admin/tournaments/:id/edit" element={<TournamentEditPage />} />
+          <Route path="/admin/tournaments/:id/registrations" element={<TournamentRegistrationsPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
