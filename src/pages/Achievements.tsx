@@ -1,54 +1,78 @@
 import { PageLayout } from "@/components/site/PageLayout";
 import { Reveal } from "@/components/site/Reveal";
+import kruphaPhoto from "@/assets/student-krupha.jpg";
+import viaanPhoto from "@/assets/student-viaan.jpg";
+import shauryaPhoto from "@/assets/student-shaurya.png";
+import shreeyaPhoto from "@/assets/student-shreeya.jpg";
+import vihaPhoto from "@/assets/student-viha.jpg";
 
 const ALL_ACHIEVEMENTS = [
   {
-    name: "Kiet Nguyen",
-    location: "Australia",
-    title: "+310 Rating Jump in 8 Months",
-    description: "Climbed from 1655 to 1965 FIDE Classical rating between January and August 2025. A fearless competitor closing in on the 2000 milestone.",
-  },
-  {
-    name: "Shreyanshi Jain",
+    name: "Krupha S Ukkali",
     location: "India",
-    title: "World Record Holder (U-7)",
-    description: "The only Under-7 girl in the world with FIDE ratings in all three formats—Classical, Rapid, and Blitz. National School Chess Champion with a 9/9 score.",
+    title: "National & State Multi-Champion",
+    photo: kruphaPhoto,
+    objectPosition: "center 28%",
+    points: [
+      "🏆 Junior BBMP Mind Master Title Awardee",
+      "🥇 Pune GM Tournament — Women's Category Champion",
+      "🥇 3× State School Championship Gold (U13, U17 & Open)",
+      "🥈 State Women's Championship — 2nd Place",
+    ],
   },
   {
-    name: "Reyaansh Chakrabarty",
-    location: "Australia",
-    title: "11-Year-Old FIDE Master",
-    description: "Holds a FIDE rating of 2346. Australian National U16 Champion 2024. One of the youngest players in history to defeat a Grandmaster.",
-  },
-  {
-    name: "Nirvaan Shah",
-    location: "India",
-    title: "Hat-Trick MSSA Champion",
-    description: "Three-time consecutive MSSA Chess title winner (2022-2024), standing undefeated with 24 wins across three editions.",
-  },
-  {
-    name: "Arush Santosh",
-    location: "India",
-    title: "National Amateur Silver Medalist",
-    description: "Secured Silver at the National Amateur Chess Championship 2024. Displayed remarkable resilience and endgame technique throughout the tournament.",
-  },
-  {
-    name: "Sophia Zhang",
+    name: "Viaan Khandelwal",
     location: "USA",
-    title: "State Scholastic Champion",
-    description: "Winner of the New York State Scholastic Chess Championship. Sophia's aggressive tactical style makes her one of the top-ranked juniors in her age group.",
+    title: "Wyoming Open Champion",
+    photo: viaanPhoto,
+    objectPosition: "center 55%",
+    points: [
+      "🥇 1st Place, U1800 Section at 2026 Wyoming Community Foundation Open",
+      "📈 Rating Surge: USCF 1585 → 1728 (+143 ELO)",
+      "🔥 Career-Best Performance Rating of 1900+",
+      "🎯 Scored 4.5 / 5 Points in a Dominant Tournament Run",
+    ],
   },
   {
-    name: "Aditya Verma",
-    location: "UAE",
-    title: "Sharjah Masters Junior Star",
-    description: "Recognized as the most promising junior at the Sharjah Masters. Aditya gained over 150 ELO points in a single tournament series.",
+    name: "Shaurya Singh",
+    location: "South Africa",
+    title: "U14 National Champion",
+    photo: shauryaPhoto,
+    objectPosition: "center 38%",
+    transform: "scale(1.4) translateY(4%)",
+    points: [
+      "🏆 U14 South African National Youth Chess Champion",
+      "🥇 1st Place Podium Finish at the National Youth Championships",
+      "🇿🇦 Official National Representative in international junior events",
+      "📈 Elite junior division ranking with continuous rating advancement",
+    ],
   },
   {
-    name: "Liam O'Connor",
-    location: "Ireland",
-    title: "All-Ireland School Champion",
-    description: "Led his school team to a historic victory in the All-Ireland Schools Chess finals, remaining undefeated on Board 1.",
+    name: "Viha Shah",
+    location: "India",
+    title: "Maharashtra State U15 Runner-Up",
+    photo: vihaPhoto,
+    objectPosition: "78% 22%",
+    transform: "scale(1.4) translateY(4%)",
+    points: [
+      "🏆 Runner-Up in the Maharashtra State U15 Girls Chess Championship",
+      "🥈 Silver Medalist in state-level junior championships",
+      "🥇 Multiple podium finishes in state school circuits",
+      "📈 Consistent performer in age-group competitive events",
+    ],
+  },
+  {
+    name: "Shreeya Joshi",
+    location: "India",
+    title: "DSO Divisional Champion",
+    photo: shreeyaPhoto,
+    objectPosition: "center 22%",
+    transform: "scale(1.2) translateY(2%)",
+    points: [
+      "🏆 DSO Divisional Chess Champion",
+      "🥇 Gold Medalist in inter-school and divisional chess circuits",
+      "📈 Top-ranked junior talent in regional age-group categories",
+    ],
   },
 ];
 
@@ -63,21 +87,51 @@ const AchievementsPage = () => (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {ALL_ACHIEVEMENTS.map((a, i) => (
             <Reveal key={a.name} delay={i * 80}>
-              <div className="group relative h-full flex flex-col overflow-hidden rounded-[2.5rem] border border-border/40 bg-surface/30 backdrop-blur-sm p-8 transition-all duration-500 hover:bg-surface hover:border-brand-coral/20 hover:shadow-[0_40px_100px_-40px_hsl(var(--foreground)/0.1)]">
-                <div className="flex justify-between items-start mb-8">
-                  <div>
-                    <h3 className="text-lg font-medium text-foreground tracking-tight uppercase">{a.name}</h3>
-                    <p className="text-[10px] text-brand-coral font-medium uppercase tracking-widest mt-1">{a.location}</p>
+              <div className="group relative h-full flex flex-col overflow-hidden rounded-[2.5rem] border border-border/40 bg-surface/30 backdrop-blur-sm transition-all duration-500 hover:bg-surface hover:border-brand-coral/20 hover:shadow-[0_40px_100px_-40px_hsl(var(--foreground)/0.1)]">
+                {a.photo && (
+                  <div className="relative w-full h-64 overflow-hidden rounded-t-[2.5rem]">
+                    <img 
+                      src={a.photo} 
+                      alt={a.name} 
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" 
+                      style={{ objectPosition: a.objectPosition || "center" }} 
+                    />
+                    <div className="absolute bottom-4 left-5 right-5 flex justify-between items-end">
+                      <div className="drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)] flex flex-col items-start">
+                        <h3 className="text-base font-medium text-white tracking-tight uppercase leading-tight">{a.name}</h3>
+                        <span className="inline-flex items-center mt-1.5 px-2.5 py-0.5 rounded bg-white text-[9px] text-brand-coral font-bold uppercase tracking-widest shadow-sm">
+                          {a.location}
+                        </span>
+                      </div>
+                      <div className="px-3 py-1 rounded-full bg-white/90 border border-border/50 text-[9px] font-medium uppercase tracking-widest text-black shrink-0">
+                        Champion
+                      </div>
+                    </div>
                   </div>
-                  <div className="px-3 py-1 rounded-full bg-background border border-border/50 text-[9px] font-medium uppercase tracking-widest text-muted-foreground">
-                    Record
+                )}
+                <div className="flex flex-col flex-1 p-8">
+                {!a.photo && (
+                  <div className="flex justify-between items-start mb-8">
+                    <div className="flex flex-col items-start">
+                      <h3 className="text-lg font-medium text-foreground tracking-tight uppercase">{a.name}</h3>
+                      <span className="inline-flex items-center mt-1 px-2.5 py-0.5 rounded bg-white text-[9px] text-brand-coral font-bold uppercase tracking-widest shadow-sm">
+                        {a.location}
+                      </span>
+                    </div>
+                    <div className="px-3 py-1 rounded-full bg-background border border-border/50 text-[9px] font-medium uppercase tracking-widest text-muted-foreground">
+                      Record
+                    </div>
                   </div>
-                </div>
+                )}
                 
                 <h4 className="text-base text-foreground mb-4 font-medium leading-snug">{a.title}</h4>
-                <p className="text-[13px] text-muted-foreground font-normal leading-relaxed flex-1">
-                  {a.description}
-                </p>
+                <ul className="flex-1 space-y-2">
+                  {(a.points || []).map((pt: string, idx: number) => (
+                    <li key={idx} className="text-[13px] text-muted-foreground font-normal leading-snug flex items-start gap-2">
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
 
                 <div className="mt-8 pt-6 border-t border-border/40 flex items-center justify-between">
                   <span className="text-[9px] uppercase tracking-widest text-muted-foreground/60 font-medium">Certified Achievement</span>
@@ -86,6 +140,7 @@ const AchievementsPage = () => (
                       <div key={i} className="w-1.5 h-1.5 rounded-full bg-brand-coral/30" />
                     ))}
                   </div>
+                </div>
                 </div>
               </div>
             </Reveal>

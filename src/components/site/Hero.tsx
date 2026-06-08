@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { client, urlFor } from "@/lib/sanity";
 
 const staticHero = {
-  title: "Think,\n Plan, \nWin",
+  title: "Think\n Plan \nWin",
   subtitle: "",
   primaryButtonText: "Book your free trial",
   primaryButtonLink: "/free-trial",
@@ -145,7 +145,7 @@ export const Hero = () => {
                     <span className="h-3 w-px bg-white/20" />
                     <div className="flex items-center gap-2">
                       <span className="text-base text-white">500+</span>
-                      <span>Rated Players</span>
+                      <span>Champions</span>
                     </div>
                   </div>
                 </div>

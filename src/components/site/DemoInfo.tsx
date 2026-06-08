@@ -8,8 +8,8 @@ export const DemoInfo = () => {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-5xl font-bold text-black leading-tight uppercase tracking-tight">
-            All you need for <br />
-            <span className="text-brand-coral">FREE Chess Demo Class</span> is
+            All you need for a <br />
+            <span className="text-brand-coral">Chess Class</span> is
           </h2>
         </Reveal>
 

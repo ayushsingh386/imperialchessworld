@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { PageLayout } from "@/components/site/PageLayout";
 import { Reveal } from "@/components/site/Reveal";
-import ceoAvatar from "@/assets/leadership-ceo.png";
+import coachAniket from "@/assets/coach-aniket.jpg";
+import coachPradip from "@/assets/coach-pradip.jpg";
+import founderPradip from "@/assets/founder-pradip.jpg";
 import opsAvatar from "@/assets/leadership-ops.png";
-import marketingAvatar from "@/assets/leadership-marketing.png";
+import teamAyush from "@/assets/team-ayush.jpg";
+import teamSohan from "@/assets/team-sohan.jpg";
 import { Objectives } from "@/components/site/Objectives";
 import storyImage from "@/assets/story-heritage.png";
 import { Marquee } from "@/components/site/Marquee";
@@ -13,26 +16,48 @@ import { client, urlFor } from "@/lib/sanity";
 const staticTeam = [
   {
     name: "Aniket Uttam Garud",
-    role: "Founder and Coach",
+    role: "Co-Founder & CEO",
     bio: "State Arbiter and Chess in School certified educator. U25 state champion (2018) with a passion for nurturing strategic thinking in young minds since 2016.",
-    avatar: ceoAvatar,
+    avatar: coachAniket,
+    objectPosition: "center 23%",
+    transform: "scale(1.2) translateY(2%)",
   },
   {
-    name: "Purti Tendulkar",
+    name: "Pradip Suthar",
+    role: "Co-Founder & Managing Director",
+    bio: "FIDE National Instructor (NI) since 2023 with 5+ years of strategic chess coaching experience. Veteran competitor across the national circuit.",
+    avatar: founderPradip,
+    objectPosition: "center 22%",
+    transform: "scale(1.2) translateY(2%)",
+  },
+];
+
+const staticCoachesTeam = [
+  {
+    name: "Sohan Ujjaen",
     role: "Lead Coach",
-    bio: "5+ years of experience and State Arbiter. Formerly associated with top international schools in Pune, specializing in foundational chess excellence.",
-    avatar: opsAvatar,
+    avatar: teamSohan,
+    objectPosition: "center 30%",
+    transform: "scale(1.45) translateY(4%)",
   },
   {
-    name: "Saumil Vijay Shinde",
-    role: "Senior Coach",
-    bio: "FIDE ID: 25632256. State Arbiter and representative for India in South Asian 2016. Dedicated to high-performance competitive training.",
-    avatar: marketingAvatar,
+    name: "Ayush Singh",
+    role: "Coach & Technical Head",
+    avatar: teamAyush,
+    objectPosition: "56% 30%",
+    transform: "scale(1.4) translateY(4%) translateX(-2%)",
+  },
+  {
+    name: "Shravani Shinde",
+    role: "Admin & Operations",
+    objectPosition: "center 30%",
+    transform: "scale(1.25) translateY(6%)",
   },
 ];
 
 const About = () => {
   const [team, setTeam] = useState<any[]>(staticTeam);
+  const [coachesTeam, setCoachesTeam] = useState<any[]>(staticCoachesTeam);
 
   useEffect(() => {
     const fetchTeam = async () => {
@@ -56,12 +81,12 @@ const About = () => {
   }, []);
 
   return (
-  <PageLayout
-    eyebrow="About Us"
-    title={<>Chess, taught with <span className="text-brand-gradient">care</span>.</>}
-    description="Imperial Chess World, a brand of Brainova Learning Private Limited, is a premier chess academy dedicated to nurturing strategic thinking in young minds since 2016."
-  >
-    <section className="py-12 sm:py-20 bg-background space-y-24">
+    <PageLayout
+      eyebrow="About Us"
+      title={<>Chess, taught with <span className="text-brand-gradient">care</span>.</>}
+      description="Imperial Chess World, a brand of Brainova Learning Private Limited, is a premier chess academy dedicated to nurturing strategic thinking in young minds since 2016."
+    >
+      <section className="py-12 sm:py-20 bg-background space-y-24">
         {/* Our Story Section */}
         <div className="mx-auto max-w-5xl px-6">
           <Reveal>
@@ -82,9 +107,9 @@ const About = () => {
               </div>
               <div className="relative aspect-square rounded-[3rem] overflow-hidden border border-border shadow-2xl">
                 <div className="absolute inset-0 bg-cta-gradient opacity-10" />
-                <img 
-                  src={storyImage} 
-                  alt="Chess heritage" 
+                <img
+                  src={storyImage}
+                  alt="Chess heritage"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -105,12 +130,20 @@ const About = () => {
         <Reveal delay={200}>
           <div className="mt-24 text-center">
             <p className="eyebrow uppercase">Leadership Team</p>
-            <h3 className="display-2 mt-3 text-3xl sm:text-4xl text-foreground uppercase tracking-tight font-bold">Meet the Visionaries</h3>
-            <div className="mt-16 grid md:grid-cols-3 gap-12 max-w-6xl mx-auto">
+            <h3 className="display-2 mt-3 text-3xl sm:text-4xl text-foreground uppercase tracking-tight font-bold">Meet the Founders</h3>
+            <div className="mt-16 grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
               {team.map((m) => (
                 <div key={m.name} className="group rounded-3xl border border-border bg-card overflow-hidden hover:border-brand-coral/50 transition-colors">
                   <div className="aspect-square overflow-hidden bg-surface">
-                    <img src={m.avatar} alt={m.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                    <img
+                      src={m.avatar}
+                      alt={m.name}
+                      className="w-full h-full object-cover"
+                      style={{
+                        objectPosition: m.objectPosition || "center",
+                        transform: m.transform || undefined
+                      }}
+                    />
                   </div>
                   <div className="p-6">
                     <h4 className="font-semibold text-foreground text-lg">{m.name}</h4>
@@ -119,6 +152,33 @@ const About = () => {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Our Team Section */}
+            <div className="mt-28">
+              <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent mb-3">Our Team</p>
+              <h4 className="text-xl sm:text-2xl font-bold uppercase text-foreground tracking-tight mb-16">Core Team & Specialists</h4>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                {coachesTeam.map((c) => (
+                  <div key={c.name} className="flex flex-col items-center p-6 rounded-3xl border border-border/40 bg-surface/20 backdrop-blur-sm hover:border-brand-coral/30 hover:bg-surface/50 hover:shadow-lg transition-all duration-300">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden shrink-0 border-[3px] border-white shadow-md bg-surface mb-4">
+                      <img
+                        src={c.avatar}
+                        alt={c.name}
+                        className="w-full h-full object-cover"
+                        style={{
+                          objectPosition: c.objectPosition || "center",
+                          transform: c.transform || undefined
+                        }}
+                      />
+                    </div>
+                    <div className="text-center">
+                      <h5 className="font-bold text-foreground text-sm leading-tight uppercase tracking-tight">{c.name}</h5>
+                      <p className="text-[10px] text-brand-coral font-semibold uppercase tracking-widest mt-2">{c.role}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>
