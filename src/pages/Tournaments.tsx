@@ -124,8 +124,8 @@ export default function TournamentsPage() {
 
       <ShareModal tournament={shareTarget} onClose={() => setShareTarget(null)} />
 
-      {/* Floating Admin Button */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+      {/* Floating Admin Button — bottom-LEFT, always above FloatingActions */}
+      <div className="fixed bottom-6 left-6 z-[200] flex flex-col items-start gap-2">
         {isAdmin ? (
           <>
             <Link

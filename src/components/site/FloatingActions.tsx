@@ -27,6 +27,9 @@ export const FloatingActions = () => {
   }, []);
 
   const isFreeTrialPage = location.pathname === '/free-trial';
+  const isTournamentsPage = location.pathname.startsWith('/tournaments') || location.pathname.startsWith('/admin');
+
+  if (isTournamentsPage) return null;
 
   return (
     <div className={`fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[100] flex flex-col items-end gap-2 sm:gap-3 pointer-events-none transition-all duration-500 ${
