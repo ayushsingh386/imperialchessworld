@@ -11,6 +11,8 @@ import {
   Calendar, Clock, Users, IndianRupee, Phone, Mail,
   ExternalLink, Share2, ChevronLeft, Loader2, MessageCircle
 } from 'lucide-react';
+import { Nav } from '@/components/site/Nav';
+import { Footer } from '@/components/site/Footer';
 import QRCode from 'qrcode';
 
 export default function TournamentDetailPage() {
@@ -63,13 +65,14 @@ export default function TournamentDetailPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
+      <Nav />
       {/* Banner */}
-      <div className="relative w-full h-64 sm:h-80 bg-gradient-to-br from-gray-900 to-gray-700 overflow-hidden">
+      <div className="relative w-full h-[400px] sm:h-[450px] bg-gradient-to-br from-gray-900 to-gray-700 overflow-hidden pt-20">
         {t.banner_url ? (
-          <img src={t.banner_url} alt={t.name} className="w-full h-full object-cover" />
+          <img src={t.banner_url} alt={t.name} className="absolute inset-0 w-full h-full object-cover" />
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
+          <div className="absolute inset-0 w-full h-full flex items-center justify-center">
             <span className="text-8xl opacity-10 select-none">♟</span>
           </div>
         )}
@@ -132,12 +135,11 @@ export default function TournamentDetailPage() {
                 {t.categories.map((c) => (
                   <div key={c.id} className={`p-4 rounded-2xl border ${getCategoryColor(c.category)} flex flex-col gap-2`}>
                     <span className="text-xs font-black uppercase tracking-widest">{c.category}</span>
-                    {c.tournament_link && (
-                      <a href={c.tournament_link} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[10px] font-bold underline">
-                        Lichess Link <ExternalLink size={10} />
-                      </a>
-                    )}
+                    {c.tournament_link ? (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-muted-foreground">
+                        🔒 Link provided after registration
+                      </span>
+                    ) : null}
                   </div>
                 ))}
               </div>
@@ -242,6 +244,10 @@ export default function TournamentDetailPage() {
       </div>
 
       <ShareModal tournament={showShare ? t : null} onClose={() => setShowShare(false)} />
+      
+      <div className="mt-auto">
+        <Footer />
+      </div>
     </div>
   );
 }

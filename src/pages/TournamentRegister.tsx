@@ -115,7 +115,11 @@ export default function TournamentRegisterPage() {
           <p className="text-sm text-muted-foreground mb-6">
             Fill in your details below. Your Lichess rating will be verified automatically.
           </p>
-          <RegistrationForm tournament={t} category={defaultCategory as TournamentCategory} />
+          <RegistrationForm 
+            tournament={t} 
+            category={defaultCategory as TournamentCategory} 
+            categoryLink={availableCategories.find(c => c.category === defaultCategory)?.tournament_link}
+          />
         </div>
       </div>
     </div>

@@ -22,11 +22,12 @@ type FormValues = z.infer<typeof schema>;
 interface Props {
   tournament: Tournament;
   category: TournamentCategory;
+  categoryLink?: string | null;
 }
 
 type LichessState = 'idle' | 'loading' | 'found' | 'error';
 
-export function RegistrationForm({ tournament, category }: Props) {
+export function RegistrationForm({ tournament, category, categoryLink }: Props) {
   const [lichessState, setLichessState] = useState<LichessState>('idle');
   const [lichessError, setLichessError] = useState('');
   const [lichessUsername, setLichessUsername] = useState('');
@@ -109,6 +110,22 @@ export function RegistrationForm({ tournament, category }: Props) {
           <p><strong>Rating:</strong> {rating}</p>
           <p><strong>Category:</strong> {category}</p>
         </div>
+        
+        {categoryLink && (
+          <div className="mt-4 w-full max-w-sm">
+            <a 
+              href={categoryLink} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-foreground text-background font-black text-sm uppercase tracking-wider hover:opacity-90 transition-opacity shadow-lg"
+            >
+              Join Lichess Tournament ↗
+            </a>
+            <p className="text-[10px] text-muted-foreground mt-2 text-center uppercase tracking-widest font-bold">
+              Click above to join immediately
+            </p>
+          </div>
+        )}
       </div>
     );
   }
