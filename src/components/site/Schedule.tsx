@@ -113,7 +113,7 @@ const SearchableDropdown = ({
         type="button"
         onClick={handleToggle}
         disabled={disabled}
-        className={`w-full flex items-center justify-between gap-2 bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm text-left transition-all shadow-sm
+        className={`w-full flex items-center justify-between gap-2 bg-background border border-border rounded-full px-4 sm:px-6 py-3 sm:py-4 text-sm text-left transition-all shadow-sm
           ${open ? "ring-2 ring-black/10 border-black/20" : "hover:border-black/20"}
           ${disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}
           ${!value ? "text-muted-foreground" : "text-foreground"}`}
@@ -271,7 +271,7 @@ const PhoneCodeDropdown = ({ value, onChange }: PhoneDropdownProps) => {
           setOpen((p) => !p);
           setTimeout(() => inputRef.current?.focus(), 50);
         }}
-        className={`flex items-center gap-2 px-3 sm:px-4 bg-surface border border-border rounded-full text-[12px] sm:text-sm whitespace-nowrap h-full min-h-[50px] sm:min-h-[58px] transition-all
+        className={`flex items-center gap-1.5 px-2.5 sm:px-4 bg-surface border border-border rounded-full text-xs sm:text-sm whitespace-nowrap h-full min-h-[48px] sm:min-h-[58px] transition-all
           ${open ? "ring-2 ring-black/10 border-black/20" : "hover:border-black/20"}`}
       >
         <span className="text-xl">{selected.flag}</span>
@@ -427,17 +427,17 @@ export const Schedule = () => {
     <section id="schedule" className="py-24 sm:py-32 bg-background relative overflow-hidden">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 relative z-10">
         <Reveal className="text-center mb-12">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <span className="text-2xl">♞</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-brand-coral uppercase tracking-tight">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 mb-4 flex-wrap">
+            <span className="text-xl sm:text-2xl">♞</span>
+            <h2 className="text-2xl sm:text-4xl font-bold text-brand-coral uppercase tracking-tight text-center">
               Book a Free Trial
             </h2>
-            <span className="text-2xl">🏰</span>
+            <span className="text-xl sm:text-2xl">🏰</span>
           </div>
-          <p className="text-base text-muted-foreground font-medium">
+          <p className="text-sm sm:text-base text-muted-foreground font-medium">
             Welcome! Please fill out this form to confirm your booking.
           </p>
-          <p className="mt-2 text-sm font-semibold">
+          <p className="mt-2 text-[12px] sm:text-sm font-semibold max-w-md mx-auto">
             <span className="text-destructive">Note:</span> We will only communicate by{" "}
             <span className="font-bold underline">WhatsApp</span>, so please provide your
             WhatsApp number.
@@ -445,7 +445,7 @@ export const Schedule = () => {
         </Reveal>
 
         <Reveal delay={200}>
-          <div className="rounded-[1.5rem] sm:rounded-[2.5rem] border border-border bg-card p-5 sm:p-12 shadow-[0_40px_100px_-40px_hsl(var(--foreground)/0.15)] overflow-visible">
+          <div className="rounded-[1.25rem] sm:rounded-[2.5rem] border border-border bg-card p-4 sm:p-12 shadow-[0_40px_100px_-40px_hsl(var(--foreground)/0.15)] overflow-visible">
             {confirmed ? (
               <div className="text-center py-12">
                 <div className="mx-auto h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-cta-gradient flex items-center justify-center text-white mb-8">
@@ -511,7 +511,7 @@ export const Schedule = () => {
                     required
                     type="text"
                     placeholder="Enter kid's full name"
-                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-4 sm:px-6 py-3 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </Field>
 
@@ -522,7 +522,7 @@ export const Schedule = () => {
                     required
                     type="text"
                     placeholder="Enter kid's age"
-                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-4 sm:px-6 py-3 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </Field>
 
@@ -533,7 +533,7 @@ export const Schedule = () => {
                     required
                     type="text"
                     placeholder="Enter parent's full name"
-                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-4 sm:px-6 py-3 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </Field>
 
@@ -563,7 +563,7 @@ export const Schedule = () => {
                       required
                       type="tel"
                       placeholder="Enter Number"
-                      className="flex-1 bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                      className="flex-1 bg-background border border-border rounded-full px-4 sm:px-6 py-3 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                     />
                   </div>
                 </Field>
@@ -577,7 +577,7 @@ export const Schedule = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="w-full bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                    className="w-full bg-background border border-border rounded-full px-4 sm:px-6 py-3 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                   />
                 </Field>
 
@@ -621,7 +621,7 @@ export const Schedule = () => {
                       onChange={(e) => setOtherLanguage(e.target.value)}
                       placeholder="Please specify your language"
                       required
-                      className="w-full mt-2 bg-background border border-border rounded-full px-5 sm:px-6 py-3.5 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
+                      className="w-full mt-2 bg-background border border-border rounded-full px-4 sm:px-6 py-3 sm:py-4 text-sm focus:outline-none focus:ring-2 focus:ring-black/5 transition-all shadow-sm"
                     />
                   )}
                 </Field>

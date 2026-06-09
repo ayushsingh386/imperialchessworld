@@ -95,6 +95,9 @@ const staticAchievements = [
 
 export const Achievements = () => {
   const [achievements, setAchievements] = useState<any[]>(staticAchievements);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     const fetchAchievements = async () => {
@@ -111,6 +114,39 @@ export const Achievements = () => {
     fetchAchievements();
   }, []);
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setVisibleCount(3);
+      } else if (window.innerWidth >= 768) {
+        setVisibleCount(2);
+      } else {
+        setVisibleCount(1);
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const maxIndex = Math.max(0, achievements.length - visibleCount);
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  };
+
+  useEffect(() => {
+    if (isPaused || achievements.length <= visibleCount) return;
+    const interval = setInterval(() => {
+      nextSlide();
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [achievements.length, visibleCount, isPaused, maxIndex]);
+
   return (
     <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
       {/* Background Decorative Elements */}
@@ -124,80 +160,130 @@ export const Achievements = () => {
           </h2>
         </Reveal>
 
-        <div className="relative flex overflow-hidden py-10 bg-white/50 border-y border-border/40">
+        <div className="relative group/carousel px-4 sm:px-12 bg-white/50 border-y border-border/40">
+          {/* Prev Button */}
+          {maxIndex > 0 && (
+            <button
+              onClick={prevSlide}
+              className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border border-border flex items-center justify-center text-foreground hover:bg-surface shadow-md opacity-0 group-hover/carousel:opacity-100 transition-all max-md:hidden cursor-pointer"
+              aria-label="Previous slide"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          )}
+
+          {/* Next Button */}
+          {maxIndex > 0 && (
+            <button
+              onClick={nextSlide}
+              className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border border-border flex items-center justify-center text-foreground hover:bg-surface shadow-md opacity-0 group-hover/carousel:opacity-100 transition-all max-md:hidden cursor-pointer"
+              aria-label="Next slide"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          )}
+
           <div
-            className="flex whitespace-nowrap animate-marquee-left pause-on-hover min-w-full"
-            style={{ animationDuration: '40s' }}
+            className="overflow-hidden py-10"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
           >
-            {[...achievements, ...achievements].map((a, i) => (
-              <div
-                key={`${a.name}-${i}`}
-                className="mx-8 w-[350px] sm:w-[450px] shrink-0 whitespace-normal"
-              >
-                <div className="group h-full relative overflow-hidden rounded-[2.5rem] border border-border/40 bg-white transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.1)] hover:-translate-y-2">
-                  {/* Photo */}
-                  {a.photo && (
-                    <div className={`relative w-full ${a.photoHeight || "h-52"} overflow-hidden rounded-t-[2.5rem]`}>
-                      <img
-                        src={a.photo}
-                        alt={a.name}
-                        className="w-full h-full object-cover"
-                        style={{
-                          objectPosition: a.objectPosition || "center",
-                          transform: a.transform || undefined,
-                        }}
-                      />
-                      <div className="absolute bottom-4 left-5 right-5 flex justify-between items-end">
-                        <div className="drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)] flex flex-col items-start">
-                          <h3 className="text-base font-bold text-white tracking-tight uppercase leading-tight">{a.name}</h3>
-                          <span className="inline-flex items-center mt-1.5 px-2 py-0.5 rounded bg-white text-[9px] text-brand-coral font-black uppercase tracking-widest shadow-sm">
-                            {a.location}
-                          </span>
-                        </div>
-                        <div className="px-3 py-1 rounded-full bg-white text-black text-[9px] font-bold uppercase tracking-widest shrink-0">
-                          Champion
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                  <div className="flex flex-col h-full p-8">
-                    {!a.photo && (
-                      <div className="flex justify-between items-start mb-8">
-                        <div className="flex flex-col items-start">
-                          <h3 className="text-lg font-bold text-black tracking-tight uppercase">{a.name}</h3>
-                          <span className="inline-flex items-center mt-1 px-2 py-0.5 rounded bg-white text-[9px] text-brand-coral font-black uppercase tracking-widest shadow-sm">
-                            {a.location}
-                          </span>
-                        </div>
-                        <div className="px-3 py-1 rounded-full bg-black text-white text-[9px] font-bold uppercase tracking-widest">
-                          Champion
+            <div
+              className="flex transition-transform duration-700 ease-in-out"
+              style={{
+                transform: `translateX(-${currentIndex * (100 / visibleCount)}%)`,
+              }}
+            >
+              {achievements.map((a, i) => (
+                <div
+                  key={`${a.name}-${i}`}
+                  className="w-full md:w-1/2 lg:w-1/3 shrink-0 px-4 whitespace-normal"
+                >
+                  <div className="group h-full relative overflow-hidden rounded-[2.5rem] border border-border/40 bg-white transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.1)] hover:-translate-y-2">
+                    {/* Photo */}
+                    {a.photo && (
+                      <div className={`relative w-full ${a.photoHeight || "h-52"} overflow-hidden rounded-t-[2.5rem]`}>
+                        <img
+                          src={a.photo}
+                          alt={a.name}
+                          className="w-full h-full object-cover"
+                          style={{
+                            objectPosition: a.objectPosition || "center",
+                            transform: a.transform || undefined,
+                          }}
+                        />
+                        <div className="absolute bottom-4 left-5 right-5 flex justify-between items-end">
+                          <div className="drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)] flex flex-col items-start">
+                            <h3 className="text-base font-bold text-white tracking-tight uppercase leading-tight">{a.name}</h3>
+                            <span className="inline-flex items-center mt-1.5 px-2 py-0.5 rounded bg-white text-[9px] text-brand-coral font-black uppercase tracking-widest shadow-sm">
+                              {a.location}
+                            </span>
+                          </div>
+                          <div className="px-3 py-1 rounded-full bg-white text-black text-[9px] font-bold uppercase tracking-widest shrink-0">
+                            Champion
+                          </div>
                         </div>
                       </div>
                     )}
+                    <div className="flex flex-col h-full p-8">
+                      {!a.photo && (
+                        <div className="flex justify-between items-start mb-8">
+                          <div className="flex flex-col items-start">
+                            <h3 className="text-lg font-bold text-black tracking-tight uppercase">{a.name}</h3>
+                            <span className="inline-flex items-center mt-1 px-2 py-0.5 rounded bg-white text-[9px] text-brand-coral font-black uppercase tracking-widest shadow-sm">
+                              {a.location}
+                            </span>
+                          </div>
+                          <div className="px-3 py-1 rounded-full bg-black text-white text-[9px] font-bold uppercase tracking-widest">
+                            Champion
+                          </div>
+                        </div>
+                      )}
 
-                    <h4 className="text-base text-black mb-4 font-bold leading-snug">{a.title}</h4>
-                    <ul className="flex-1 space-y-2">
-                      {(a.points || []).map((pt: string, idx: number) => (
-                        <li key={idx} className="text-sm text-muted-foreground font-medium leading-snug flex items-start gap-2">
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-8 pt-6 border-t border-border/40 flex items-center justify-between">
-                      <span className="text-[9px] uppercase tracking-widest text-black/40 font-bold">FIDE Certified Record</span>
-                      <div className="flex gap-1.5">
-                        {[...Array(5)].map((_, i) => (
-                          <div key={i} className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
+                      <h4 className="text-base text-black mb-4 font-bold leading-snug">{a.title}</h4>
+                      <ul className="flex-1 space-y-2">
+                        {(a.points || []).map((pt: string, idx: number) => (
+                          <li key={idx} className="text-sm text-muted-foreground font-medium leading-snug flex items-start gap-2">
+                            <span>{pt}</span>
+                          </li>
                         ))}
+                      </ul>
+
+                      <div className="mt-8 pt-6 border-t border-border/40 flex items-center justify-between">
+                        <span className="text-[9px] uppercase tracking-widest text-black/40 font-bold">FIDE Certified Record</span>
+                        <div className="flex gap-1.5">
+                          {[...Array(5)].map((_, i) => (
+                            <div key={i} className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
+
+        {/* Carousel indicators */}
+        {maxIndex > 0 && (
+          <div className="flex justify-center gap-2 mt-8">
+            {[...Array(maxIndex + 1)].map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrentIndex(i)}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  currentIndex === i ? "w-6 bg-brand-coral" : "w-2 bg-border hover:bg-black/20"
+                }`}
+                aria-label={`Go to slide ${i + 1}`}
+              />
+            ))}
+          </div>
+        )}
 
         <div className="mt-16 text-center">
           <Link
