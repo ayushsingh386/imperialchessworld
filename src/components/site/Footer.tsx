@@ -18,6 +18,7 @@ const footerCols = [
     title: "Quick Links", 
     links: [
       { label: "About Us", to: "/about" },
+      // { label: "ICW Chess Club", to: "/club" },
       { label: "Our Gallery", to: "/gallery" },
       { label: "Success Stories", to: "/achievements" },
       { label: "Contact Support", to: "/contact" },

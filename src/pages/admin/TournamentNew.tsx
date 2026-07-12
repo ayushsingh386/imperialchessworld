@@ -15,7 +15,7 @@ export default function TournamentNewPage() {
 
 function TournamentNewInner() {
   const navigate = useNavigate();
-  const handleSuccess = (t: Tournament) => navigate(`/admin/tournaments/${t.id}/edit`);
+  const handleSuccess = (t: Tournament) => navigate('/admin/tournaments');
 
   return (
     <div className="min-h-screen bg-background">

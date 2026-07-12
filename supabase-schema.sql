@@ -98,3 +98,31 @@ create policy "Admins can do everything on categories"
 create policy "Admins can view all registrations"
   on tournament_registrations for select
   using (auth.role() = 'authenticated');
+
+-- ── Verification Helper (RPC) ────────────────────────────────────────────────
+-- A secure function to allow users to verify their registration status
+-- using their Lichess ID, without exposing their personal information (email, phone, etc.).
+create or replace function verify_registration(
+  p_tournament_id uuid,
+  p_category text,
+  p_lichess_id text
+)
+returns boolean
+security definer
+language plpgsql
+as $$
+declare
+  v_exists boolean;
+begin
+  select exists (
+    select 1 
+    from tournament_registrations 
+    where tournament_id = p_tournament_id 
+      and category = p_category 
+      and lower(lichess_id) = lower(p_lichess_id)
+  ) into v_exists;
+  
+  return v_exists;
+end;
+$$;
+

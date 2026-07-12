@@ -6,6 +6,7 @@ import { getTournamentStatus } from '@/lib/supabase';
 import { StatusBadge } from '@/components/tournaments/StatusBadge';
 import { TournamentCountdown } from '@/components/tournaments/TournamentCountdown';
 import { ShareModal } from '@/components/tournaments/ShareModal';
+import { VerifyRegistrationModal } from '@/components/tournaments/VerifyRegistrationModal';
 import { getCategoryColor } from '@/lib/categories';
 import {
   Calendar, Clock, Users, IndianRupee, Phone, Mail,
@@ -19,6 +20,9 @@ export default function TournamentDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [showShare, setShowShare] = useState(false);
   const [qrUrl, setQrUrl] = useState('');
+  const [showVerify, setShowVerify] = useState(false);
+  const [verifyCategory, setVerifyCategory] = useState<string>('');
+  const [refreshCount, setRefreshCount] = useState(0);
 
   const { data: tournament, isLoading, error } = useQuery({
     queryKey: ['tournament', id],
@@ -29,7 +33,7 @@ export default function TournamentDetailPage() {
   useEffect(() => {
     if (!id) return;
     const pageUrl = `${window.location.origin}/tournaments/${id}`;
-    QRCode.toDataURL(pageUrl, { width: 180, margin: 1 }).then(setQrUrl).catch(() => {});
+    QRCode.toDataURL(pageUrl, { width: 180, margin: 1 }).then(setQrUrl).catch(() => { });
   }, [id]);
 
   if (isLoading) {
@@ -132,16 +136,48 @@ export default function TournamentDetailPage() {
             <div>
               <h2 className="text-lg font-bold text-foreground mb-3">Categories</h2>
               <div className="grid sm:grid-cols-3 gap-3">
-                {t.categories.map((c) => (
-                  <div key={c.id} className={`p-4 rounded-2xl border ${getCategoryColor(c.category)} flex flex-col gap-2`}>
-                    <span className="text-xs font-black uppercase tracking-widest">{c.category}</span>
-                    {c.tournament_link ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-muted-foreground">
-                        🔒 Link provided after registration
-                      </span>
-                    ) : null}
-                  </div>
-                ))}
+                {t.categories.map((c) => {
+                  const isRegistered = localStorage.getItem(`icw_registered_${t.id}_${c.category}`) === 'true';
+                  const hasLink = !!c.tournament_link;
+                  
+                  const handleCardClick = () => {
+                    if (hasLink && !isRegistered) {
+                      setVerifyCategory(c.category);
+                      setShowVerify(true);
+                    }
+                  };
+
+                  return (
+                    <div
+                      key={c.id}
+                      onClick={handleCardClick}
+                      className={`p-4 rounded-2xl border ${getCategoryColor(c.category)} flex flex-col gap-2 transition-all ${
+                        hasLink && !isRegistered 
+                          ? 'cursor-pointer hover:shadow-md hover:scale-[1.01] active:scale-95' 
+                          : ''
+                      }`}
+                    >
+                      <span className="text-xs font-black uppercase tracking-widest">{c.category}</span>
+                      {hasLink ? (
+                        isRegistered ? (
+                          <a
+                            href={c.tournament_link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 text-xs font-bold text-brand-coral hover:underline"
+                          >
+                            🔗 Join Lichess Tournament ↗
+                          </a>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-muted-foreground">
+                            🔒 Link provided after registration
+                          </span>
+                        )
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -183,28 +219,78 @@ export default function TournamentDetailPage() {
         {/* Sidebar */}
         <div className="space-y-5">
           {/* Register CTA */}
-          <div className="p-6 rounded-[2rem] border border-border bg-white shadow-sm">
-            {canRegister ? (
-              <>
-                <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Registration Open</p>
-                {t.categories?.map((c) => (
-                  <Link
-                    key={c.id}
-                    to={`/tournaments/${t.id}/register?category=${c.category}`}
-                    className={`block w-full text-center py-2.5 mb-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-80 bg-cta-gradient text-white`}
-                  >
-                    Register as {c.category}
-                  </Link>
-                ))}
-              </>
-            ) : (
-              <div className="text-center py-3">
-                <span className="text-2xl">🔒</span>
-                <p className="text-sm font-bold text-muted-foreground mt-2">
-                  {status === 'completed' ? 'Tournament Completed' : isFull ? 'Tournament Full' : 'Registration Closed'}
-                </p>
-              </div>
-            )}
+          <div className="p-6 rounded-[2rem] border border-border bg-white shadow-sm space-y-4">
+            {(() => {
+              const registeredCats = t.categories?.filter(
+                (c) => localStorage.getItem(`icw_registered_${t.id}_${c.category}`) === 'true'
+              ) ?? [];
+              const hasAnyRegistered = registeredCats.length > 0;
+
+              return (
+                <>
+                  {hasAnyRegistered && (
+                    <div>
+                      <p className="text-xs font-black uppercase tracking-widest text-emerald-600 mb-3">Your Registrations</p>
+                      {registeredCats.map((c) => (
+                        <a
+                          key={c.id}
+                          href={c.tournament_link || '#'}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block w-full text-center py-2.5 mb-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-emerald-500 hover:bg-emerald-600 text-white transition-colors"
+                        >
+                          Play in {c.category} ↗
+                        </a>
+                      ))}
+                    </div>
+                  )}
+
+                  {canRegister ? (
+                    <div>
+                      <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">
+                        {hasAnyRegistered ? 'Register Another Category' : 'Registration Open'}
+                      </p>
+                      {t.categories
+                        ?.filter((c) => !registeredCats.some((rc) => rc.id === c.id))
+                        .map((c) => (
+                          <Link
+                            key={c.id}
+                            to={`/tournaments/${t.id}/register?category=${c.category}`}
+                            className="block w-full text-center py-2.5 mb-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-80 bg-cta-gradient text-white"
+                          >
+                            Register as {c.category}
+                          </Link>
+                        ))}
+                    </div>
+                  ) : (
+                    !hasAnyRegistered && (
+                      <div className="text-center py-3">
+                        <span className="text-2xl">🔒</span>
+                        <p className="text-sm font-bold text-muted-foreground mt-2">
+                          {status === 'completed' ? 'Tournament Completed' : isFull ? 'Tournament Full' : 'Registration Closed'}
+                        </p>
+                      </div>
+                    )
+                  )}
+
+                  {fillPct !== null && (
+                    <div className="pt-3 border-t border-border/60">
+                      <div className="flex justify-between text-[10px] text-muted-foreground mb-1.5 font-bold uppercase tracking-wider">
+                        <span>Progress ({t.registration_count ?? 0} filled)</span>
+                        <span>{t.max_participants} spots</span>
+                      </div>
+                      <div className="h-2 bg-muted rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${fillPct >= 90 ? 'bg-red-500' : 'bg-brand-coral'}`}
+                          style={{ width: `${fillPct}%` }}
+                        />
+                      </div>
+                      {isFull && <p className="text-[10px] text-red-500 font-bold mt-1 uppercase tracking-wider">Tournament is full</p>}
+                    </div>
+                  )}
+                </>
+              );
+            })()}
           </div>
 
           {/* Contact */}
@@ -233,7 +319,7 @@ export default function TournamentDetailPage() {
           {/* QR Code */}
           {qrUrl && (
             <div className="p-5 rounded-[2rem] border border-border bg-white shadow-sm flex flex-col items-center gap-3">
-              <p className="text-xs font-black uppercase tracking-widest text-muted-foreground self-start">QR Code</p>
+              <p className="text-xs font-black uppercase tracking-widest text-muted-foreground self-start">Share QR Code</p>
               <img src={qrUrl} alt="QR Code" className="w-36 h-36" />
               <button onClick={downloadQR} className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground underline">
                 Download PNG
@@ -244,7 +330,16 @@ export default function TournamentDetailPage() {
       </div>
 
       <ShareModal tournament={showShare ? t : null} onClose={() => setShowShare(false)} />
-      
+
+      <VerifyRegistrationModal
+        isOpen={showVerify}
+        onClose={() => setShowVerify(false)}
+        tournamentId={t.id}
+        tournamentName={t.name}
+        category={verifyCategory}
+        onVerified={() => setRefreshCount((prev) => prev + 1)}
+      />
+
       <div className="mt-auto">
         <Footer />
       </div>

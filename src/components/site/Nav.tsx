@@ -16,6 +16,7 @@ const pages = [
   { to: "/about", label: "About Us" },
   { to: "/courses", label: "Courses" },
   { to: "/tournaments", label: "Tournaments" },
+  // { to: "/club", label: "ICW Club" },
   { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact Us" },
 ];

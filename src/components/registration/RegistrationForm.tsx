@@ -84,6 +84,7 @@ export function RegistrationForm({ tournament, category, categoryLink }: Props) 
         lichess_username: lichessUsername || null,
         lichess_rating: rating,
       });
+      localStorage.setItem(`icw_registered_${tournament.id}_${category}`, 'true');
       setSubmitted(true);
       toast.success('Registration successful! Check your email for confirmation.');
     } catch (e: any) {
@@ -94,6 +95,10 @@ export function RegistrationForm({ tournament, category, categoryLink }: Props) 
   };
 
   if (submitted) {
+    const fillPct = tournament.max_participants
+      ? Math.min(100, Math.round(((tournament.registration_count ?? 0) / tournament.max_participants) * 100))
+      : null;
+
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center gap-4">
         <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center">
@@ -110,6 +115,24 @@ export function RegistrationForm({ tournament, category, categoryLink }: Props) 
           <p><strong>Rating:</strong> {rating}</p>
           <p><strong>Category:</strong> {category}</p>
         </div>
+
+        {fillPct !== null && (
+          <div className="w-full max-w-sm p-4 border border-border rounded-2xl bg-surface/50 text-left mt-2">
+            <div className="flex justify-between text-xs text-muted-foreground mb-1.5 font-bold uppercase tracking-wider">
+              <span>Capacity</span>
+              <span>{tournament.max_participants} spots</span>
+            </div>
+            <div className="h-2 bg-muted rounded-full overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all duration-500 ${fillPct >= 90 ? 'bg-red-500' : 'bg-brand-coral'}`}
+                style={{ width: `${fillPct}%` }}
+              />
+            </div>
+            <p className="text-[10px] text-muted-foreground mt-1.5 text-center uppercase tracking-widest font-bold">
+              {tournament.registration_count ?? 0} spots filled
+            </p>
+          </div>
+        )}
         
         {categoryLink && (
           <div className="mt-4 w-full max-w-sm">
