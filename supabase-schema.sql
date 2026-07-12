@@ -126,3 +126,65 @@ begin
 end;
 $$;
 
+-- ── Registration Helper (RPC) ────────────────────────────────────────────────
+-- A secure function to allow users to register for a tournament
+-- and handle duplicate checks, bypassing RLS SELECT restrictions.
+create or replace function register_to_tournament(
+  p_tournament_id uuid,
+  p_category text,
+  p_student_name text,
+  p_age integer,
+  p_mobile text,
+  p_email text,
+  p_lichess_id text,
+  p_lichess_username text,
+  p_lichess_rating integer
+)
+returns json
+security definer
+language plpgsql
+as $$
+declare
+  v_existing_id uuid;
+  v_inserted_row json;
+begin
+  -- Check for duplicate
+  select id into v_existing_id
+  from tournament_registrations
+  where tournament_id = p_tournament_id
+    and category = p_category
+    and lower(lichess_id) = lower(p_lichess_id);
+    
+  if v_existing_id is not null then
+    raise exception 'You have already registered for this category in this tournament.';
+  end if;
+  
+  -- Insert registration
+  insert into tournament_registrations (
+    tournament_id,
+    category,
+    student_name,
+    age,
+    mobile,
+    email,
+    lichess_id,
+    lichess_username,
+    lichess_rating
+  ) values (
+    p_tournament_id,
+    p_category,
+    p_student_name,
+    p_age,
+    p_mobile,
+    p_email,
+    lower(p_lichess_id),
+    p_lichess_username,
+    p_lichess_rating
+  )
+  returning row_to_json(tournament_registrations.*) into v_inserted_row;
+  
+  return v_inserted_row;
+end;
+$$;
+
+

@@ -102,24 +102,25 @@ export async function upsertCategories(
 export async function registerForTournament(
   payload: Omit<TournamentRegistration, 'id' | 'registered_at'>
 ): Promise<TournamentRegistration> {
-  // Check for duplicate
-  const { data: existing } = await supabase
-    .from('tournament_registrations')
-    .select('id')
-    .eq('tournament_id', payload.tournament_id)
-    .eq('lichess_id', payload.lichess_id.toLowerCase())
-    .maybeSingle();
+  const { data, error } = await supabase.rpc('register_to_tournament', {
+    p_tournament_id: payload.tournament_id,
+    p_category: payload.category,
+    p_student_name: payload.student_name,
+    p_age: payload.age,
+    p_mobile: payload.mobile,
+    p_email: payload.email,
+    p_lichess_id: payload.lichess_id,
+    p_lichess_username: payload.lichess_username,
+    p_lichess_rating: payload.lichess_rating,
+  });
 
-  if (existing) throw new Error('You have already registered for this tournament with this Lichess ID.');
-
-  const { data, error } = await supabase
-    .from('tournament_registrations')
-    .insert({ ...payload, lichess_id: payload.lichess_id.toLowerCase() })
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data;
+  if (error) {
+    // If we raise exception in plpgsql, the code is P0001
+    // We want to throw a clean error message
+    throw new Error(error.message);
+  }
+  
+  return data as TournamentRegistration;
 }
 
 export async function fetchRegistrations(tournamentId: string): Promise<TournamentRegistration[]> {
