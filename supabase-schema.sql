@@ -188,3 +188,76 @@ end;
 $$;
 
 
+-- ── Camp Registrations ───────────────────────────────────────────────────────
+
+create table if not exists camp_registrations (
+  id uuid primary key default gen_random_uuid(),
+  parent_name text not null,
+  whatsapp text not null,
+  alternate_number text,
+  email text not null,
+  student_name text not null,
+  dob date not null,
+  gender text not null,
+  age integer,
+  level text check (level in ('Rookie', 'Challenger')),
+  city text not null,
+  chess_experience text,
+  preferred_quest text,
+  preferred_timing text not null,
+  learning_goals text,
+  how_heard text,
+  device text,
+  parent_assistance text,
+  info_consent boolean default false,
+  comm_consent boolean default false,
+  payment_id text,
+  registered_at timestamptz default now()
+);
+
+-- Enable RLS
+alter table camp_registrations enable row level security;
+
+-- Public: insert registrations
+create policy "Anyone can register for camp"
+  on camp_registrations for insert
+  with check (true);
+
+-- Authenticated (admin): full access
+create policy "Admins can do everything on camp registrations"
+  on camp_registrations for all
+  using (auth.role() = 'authenticated');
+
+
+-- ── Enquiries ────────────────────────────────────────────────────────────────
+
+create table if not exists enquiries (
+  id uuid primary key default gen_random_uuid(),
+  form_type text not null, -- 'Contact Us' or 'Free Trial Booking'
+  name text,               -- parent name / contact name
+  email text,
+  whatsapp text,
+  message text,            -- message / goals
+  kid_name text,
+  age integer,
+  level text,
+  country text,
+  city text,
+  timezone text,
+  language text,
+  created_at timestamptz default now()
+);
+
+-- Enable RLS
+alter table enquiries enable row level security;
+
+-- Public: insert enquiries
+create policy "Anyone can insert enquiries"
+  on enquiries for insert
+  with check (true);
+
+-- Authenticated (admin): full access
+create policy "Admins can do everything on enquiries"
+  on enquiries for all
+  using (auth.role() = 'authenticated');
+

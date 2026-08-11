@@ -29,6 +29,7 @@ import { AdminLogin } from "./components/admin/AdminGuard.tsx";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { SmoothScroll } from "@/components/SmoothScroll";
 // import ClubBooking from "./pages/ClubBooking.tsx";
+import ChessCamp from "./pages/ChessCamp.tsx";
 
 const queryClient = new QueryClient();
 
@@ -66,6 +67,8 @@ const App = () => (
           <Route path="/admin/tournaments/:id/registrations" element={<TournamentRegistrationsPage />} />
           {/* Club Booking */}
           {/* <Route path="/club" element={<ClubBooking />} /> */}
+          {/* Chess Camp */}
+          <Route path="/chess-camp" element={<ChessCamp />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

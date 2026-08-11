@@ -10,7 +10,7 @@ import { getCategoryColor } from '@/lib/categories';
 
 const CATEGORIES: TournamentCategory[] = ['Beginner', 'Intermediate', 'Advanced'];
 
-const schema = z.object({
+export const tournamentFormSchema = z.object({
   name: z.string().min(3, 'Tournament name is required'),
   description: z.string().optional(),
   organizer_name: z.string().min(2, 'Organizer name is required'),
@@ -22,12 +22,15 @@ const schema = z.object({
   start_time: z.string().optional(),
   registration_deadline: z.string().optional(),
   entry_fee: z.coerce.number().min(0).default(0),
-  max_participants: z.coerce.number().min(1).optional(),
+  max_participants: z.preprocess(
+    (val) => (val === '' || val === null || val === undefined ? undefined : val),
+    z.coerce.number().min(1).optional()
+  ),
   terms_and_conditions: z.string().optional(),
   is_published: z.boolean().default(false),
 });
 
-type FormValues = z.infer<typeof schema>;
+type FormValues = z.infer<typeof tournamentFormSchema>;
 
 interface CategoryEntry {
   category: TournamentCategory;
@@ -53,7 +56,7 @@ export function TournamentForm({ tournament, onSuccess }: Props) {
   const bannerRef = useRef<HTMLInputElement>(null);
 
   const { register, handleSubmit, control, formState: { errors } } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(tournamentFormSchema),
     defaultValues: {
       name: tournament?.name ?? '',
       description: tournament?.description ?? '',
@@ -104,6 +107,7 @@ export function TournamentForm({ tournament, onSuccess }: Props) {
     try {
       const payload = {
         ...values,
+        max_participants: values.max_participants ?? null,
         thumbnail_url: thumbnailUrl || null,
         banner_url: bannerUrl || null,
         is_published: publish ?? values.is_published,
@@ -183,7 +187,7 @@ export function TournamentForm({ tournament, onSuccess }: Props) {
           <Field label="Entry Fee (₹)" error={errors.entry_fee?.message}>
             <input {...register('entry_fee')} type="number" min={0} placeholder="0 = Free" className={inputCls} />
           </Field>
-          <Field label="Maximum Participants">
+          <Field label="Maximum Participants" error={errors.max_participants?.message}>
             <input {...register('max_participants')} type="number" min={1} placeholder="Leave blank for unlimited" className={inputCls} />
           </Field>
         </div>

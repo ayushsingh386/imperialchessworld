@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, type FormEvent } from "react";
 import { toast } from "@/hooks/use-toast";
 import { Reveal } from "./Reveal";
 import { WORLD_DATA, type CountryData } from "@/data/worldData";
+import { saveEnquiry } from "@/lib/enquiry";
 
 /* ──────────────────────────────────────────────
    Types
@@ -407,6 +408,24 @@ export const Schedule = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, formType: "Free Trial Booking" }),
       });
+      try {
+        const fullWhatsapp = `${String(data.phoneCode || "")}${String(data.whatsapp || "")}`;
+        await saveEnquiry({
+          form_type: "Free Trial Booking",
+          name: String(data.parentName || ""),
+          email: String(data.email || ""),
+          whatsapp: fullWhatsapp,
+          kid_name: String(data.kidName || ""),
+          age: data.age ? Number(data.age) : null,
+          level: String(data.level || ""),
+          country: String(data.country || ""),
+          city: String(data.city || ""),
+          timezone: String(data.timezone || ""),
+          language: String(data.language || ""),
+        });
+      } catch (err) {
+        console.error("Failed to save trial booking enquiry to Supabase:", err);
+      }
       setConfirmed(true);
       toast({
         title: "Trial lesson booked",
@@ -422,6 +441,7 @@ export const Schedule = () => {
       setLoading(false);
     }
   };
+
 
   return (
     <section id="schedule" className="py-24 sm:py-32 bg-background relative overflow-hidden">

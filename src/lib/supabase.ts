@@ -73,3 +73,73 @@ export function getTournamentStatus(start: string, end: string): TournamentStatu
   if (now >= s && now <= e) return 'ongoing';
   return 'completed';
 }
+
+// ─── Camp Registration Interface ──────────────────────────────────────────────
+
+export interface CampRegistration {
+  id: string;
+  parent_name: string;
+  whatsapp: string;
+  alternate_number: string | null;
+  email: string;
+  student_name: string;
+  dob: string;
+  gender: string;
+  age: number | null;
+  level: 'Rookie' | 'Challenger' | '';
+  city: string;
+  chess_experience: string | null;
+  preferred_quest: string | null;
+  preferred_timing: string;
+  learning_goals: string | null;
+  how_heard: string | null;
+  device: string | null;
+  parent_assistance: string | null;
+  info_consent: boolean;
+  comm_consent: boolean;
+  payment_id: string | null;
+  registered_at: string;
+}
+
+// ─── Camp Form Data Interface ──────────────────────────────────────────────────
+
+export interface CampFormData {
+  parentName: string;
+  whatsapp: string;
+  alternateNumber: string;
+  email: string;
+  studentName: string;
+  dob: string;
+  gender: string;
+  age: number | "";
+  level: "Rookie" | "Challenger" | "";
+  city: string;
+  chessExperience: string;
+  preferredQuest: string;
+  preferredTiming: string;
+  learningGoals: string[];
+  howHeard: string;
+  device: string;
+  parentAssistance: string;
+  infoConsent: boolean;
+  commConsent: boolean;
+}
+
+// ─── Enquiry Interface ────────────────────────────────────────────────────────
+
+export interface Enquiry {
+  id?: string;
+  form_type: 'Contact Us' | 'Free Trial Booking';
+  name?: string;
+  email?: string;
+  whatsapp?: string;
+  message?: string;
+  kid_name?: string;
+  age?: number | null;
+  level?: string;
+  country?: string;
+  city?: string;
+  timezone?: string;
+  language?: string;
+  created_at?: string;
+}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "@/hooks/use-toast";
 import { Reveal } from "./Reveal";
+import { saveEnquiry } from "@/lib/enquiry";
 
 export const Contact = () => {
   const [msgEmail, setMsgEmail] = useState("");
@@ -22,6 +23,16 @@ export const Contact = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, formType: "Contact Us" }),
       });
+      try {
+        await saveEnquiry({
+          form_type: "Contact Us",
+          name: String(data.name || ""),
+          email: String(data.email || ""),
+          message: String(data.message || ""),
+        });
+      } catch (err) {
+        console.error("Failed to save contact enquiry to Supabase:", err);
+      }
       toast({ 
         title: "Message sent.", 
         description: "We'll be in touch with you within 24 hours." 
